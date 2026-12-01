@@ -225,6 +225,10 @@ def create_app(config=None):
         app.config.update(config)
     else:
         app.config.from_object(config)
+    # Keep the reloader. Unhandled errors still render the status page instead of
+    # the interactive debugger. The exception line is added only in development
+    # or testing while debug is on.
+    app.config['PROPAGATE_EXCEPTIONS'] = False
     if app.config.get('TESTING'):
         from config.testing import test_database_problem
 

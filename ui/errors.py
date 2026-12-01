@@ -1,8 +1,9 @@
 """Browser and API error responses.
 
-Pages get a status page. The exception text is included only while DEBUG is
-on. API calls keep the JSON envelope; an unexpected failure stays generic
-unless DEBUG is on.
+Pages get a status page for the HTTP code. The exception text is included only
+while the server is in development or testing and debug is on (``DEBUG`` or
+``FLASK_DEBUG``). Production always gets the status page with no exception text.
+API calls keep the JSON envelope.
 """
 
 from html import escape
@@ -20,17 +21,23 @@ _COPY = {
     401: ('401', 'Sign in required', 'Sign in is required.'),
     403: ('403', 'Not allowed', 'You do not have permission to open this page.'),
     404: ('404', 'Page not found', 'This page does not exist.'),
+    405: ('405', 'Method not allowed', 'That action is not available on this page.'),
+    429: ('429', 'Too many requests', 'Wait a moment and try again.'),
     500: ('500', 'Something went wrong', 'The page could not be loaded.'),
 }
 
 
-def _debug_on():
+def _detail_allowed():
+    """Exception text is for a development or testing server with debug on."""
+    env = str(current_app.config.get('FLASK_ENV') or 'development').strip().lower()
+    if env == 'production' or env not in ('development', 'testing'):
+        return False
     return bool(current_app.debug)
 
 
 def _detail_text(error):
     """One line of the exception, only for a debug server. No traceback."""
-    if error is None or not _debug_on():
+    if error is None or not _detail_allowed():
         return ''
     message = getattr(error, 'message', None) or str(error)
     if isinstance(error, AppError):
@@ -42,9 +49,9 @@ def _detail_text(error):
 
 
 def error_document(status, detail=''):
-    """A status page. The detail line is omitted unless DEBUG is on."""
-    code, title, body = _COPY.get(status, ('500', 'Something went wrong', 'The page could not be loaded.'))
-    shown = detail if detail and _debug_on() else ''
+    """A status page. The detail line is omitted unless this is a debug development server."""
+    code, title, body = _COPY.get(int(status), (str(status), 'Something went wrong', 'The page could not be loaded.'))
+    shown = detail if detail and _detail_allowed() else ''
     extra = f'<pre>{escape(shown)}</pre>' if shown else ''
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -178,7 +185,7 @@ def app_error(error):
 def handle_exception(error):
     if isinstance(error, AppError):
         return _app_error_response(error)
-    current_app.logger.exception('Unhandled exception')
     if isinstance(error, HTTPException):
-        return error
+        return error_response(error.code or 500, error=error)
+    current_app.logger.exception('Unhandled exception')
     return error_response(500, error=error)

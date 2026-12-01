@@ -51,7 +51,7 @@ import { NotificationSettingsPage } from '../features/settings/pages/Notificatio
 import { SecurityPolicyPage } from '../features/settings/pages/SecurityPolicyPage'
 import { SettingsPage } from '../features/settings/pages/SettingsPage'
 import { LegacyRedirect, LegacyStaffAlias, PrefixedRedirect } from './LegacyRedirect'
-import { ErrorPage } from '../features/errors/ErrorPage'
+import { ErrorPage, RouteErrorPage } from '../features/errors/ErrorPage'
 import { RootGate } from './SessionGate'
 
 function RegisterGate() {
@@ -76,6 +76,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootGate />,
+    errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <RoleHome /> },
       { path: 'account', element: <PortalProfilePage /> },
