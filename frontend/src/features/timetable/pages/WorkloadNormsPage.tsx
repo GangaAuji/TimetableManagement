@@ -86,7 +86,6 @@ export function WorkloadNormsPage() {
   const [draft, setDraft] = useState<Norms>({ default: { min: null, max: null }, by_designation: {} })
   const [teachers, setTeachers] = useState<Teacher[]>([])
   const [designations, setDesignations] = useState<string[]>([])
-  const [enforce, setEnforce] = useState('soft')
   const [stored, setStored] = useState(false)
   const [canChange, setCanChange] = useState(false)
   const [newDesignation, setNewDesignation] = useState('')
@@ -101,7 +100,6 @@ export function WorkloadNormsPage() {
     setDraft(norms)
     setTeachers(readTeachers(data.teachers))
     setDesignations((data.designations || []).slice(0, 100).map((item) => safeText(item, 50)).filter(Boolean))
-    setEnforce(data.enforce === 'hard' ? 'hard' : 'soft')
     setStored(data.stored === true)
     setCanChange(data.can_change === true)
   }
@@ -242,17 +240,9 @@ export function WorkloadNormsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-gray-800">Workload norms</h2>
-            <p className="text-xs text-gray-500">
-              Weekly teaching hours each designation should carry. The generator{' '}
-              {enforce === 'hard' ? (
-                <strong>never schedules a teacher beyond their maximum</strong>
-              ) : (
-                <>treats hours beyond the maximum as a cost (the <strong>Weekly workload</strong> rule)</>
-              )}
-              ; the workload report and each teacher's dashboard flag anyone under or over. Switch between soft and hard under Settings → Capabilities.
-            </p>
-            {!stored && !loading && <p className="mt-1 text-xs text-gray-500">Nothing saved yet: no teacher has a norm.</p>}
-            {!canChange && !loading && <p className="mt-1 text-xs text-gray-500">You can view the norms. Changing them needs the timetable generation permission.</p>}
+            <p className="text-xs text-gray-500">Weekly teaching hour limits</p>
+            {!stored && !loading && <p className="mt-1 text-xs text-gray-500">No norms saved yet</p>}
+            {!canChange && !loading && <p className="mt-1 text-xs text-gray-500">View only</p>}
           </div>
           {canChange && (
             <div className="flex gap-2">
@@ -277,7 +267,7 @@ export function WorkloadNormsPage() {
                 <li className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
                   <div className="min-w-[10rem]">
                     <span className="text-sm font-semibold text-gray-900">Default</span>
-                    <p className="mt-1 text-xs text-gray-500">Applies to every designation without its own norm. Leave both empty for no norm.</p>
+                    <p className="mt-1 text-xs text-gray-500">Fallback for every designation</p>
                   </div>
                   {boundsEditor('Default', null, draft.default)}
                 </li>
@@ -285,7 +275,7 @@ export function WorkloadNormsPage() {
                   <li key={name} className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
                     <div className="min-w-[10rem]">
                       <span className="text-sm font-semibold text-gray-900">{name}</span>
-                      {!designations.includes(name) && <p className="mt-1 text-xs text-gray-400">No teacher has this designation today.</p>}
+                      {!designations.includes(name) && <p className="mt-1 text-xs text-gray-400">Nobody has this designation</p>}
                     </div>
                     {boundsEditor(name, name, bounds)}
                   </li>

@@ -113,7 +113,6 @@ export function IntegrationsPage() {
   const [identities, setIdentities] = useState<Identity[]>([])
   const [providers, setProviders] = useState<Provider[]>([])
   const [redirectUri, setRedirectUri] = useState('')
-  const [openapiUrl, setOpenapiUrl] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
@@ -136,7 +135,6 @@ export function IntegrationsPage() {
     setIdentities(readIdentities(data.sso_identities))
     setProviders(readProviders(data.providers))
     setRedirectUri(safeText(data.sso_redirect_uri, 500))
-    setOpenapiUrl(safeText(data.openapi_url, 500))
     setClientSecret('')
     setClearSecret(false)
   }
@@ -253,11 +251,8 @@ export function IntegrationsPage() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Integrations</h2>
-        <p className="text-xs text-gray-500">
-          Read-only API keys for other systems, webhooks that tell them when attendance is marked or a timetable changes, and staff sign-in through your identity provider.
-          {openapiUrl && <> The API is described at <a href={openapiUrl} target="_blank" rel="noreferrer" className="font-semibold text-blue-700 underline">openapi.json</a>.</>}
-        </p>
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view these settings. Changing them needs the settings permission.</p>}
+        <p className="text-xs text-gray-500">API keys and webhooks</p>
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <div className="min-h-0 flex-1 space-y-4 overflow-auto p-2">
         {revealed && <Secret label={revealed.label} value={revealed.value} onDone={() => setRevealed(null)} />}
@@ -443,7 +438,7 @@ export function IntegrationsPage() {
             </label>
             <label className="flex items-start gap-2 text-xs font-semibold text-gray-700 md:col-span-2">
               <input type="checkbox" className="mt-0.5" checked={sso.link_by_email} disabled={!canChange} onChange={(event) => setSso({ ...sso, link_by_email: event.target.checked })} />
-              <span>Link a first sign-in to the staff account with the same verified email<span className="block font-medium text-gray-400">Off: only accounts already linked below can sign in through the provider.</span></span>
+              <span>Match by verified email<span className="block font-medium text-gray-400">Linked accounts only</span></span>
             </label>
             {canChange && <div className="md:col-span-2"><button type="submit" className={primaryButton} disabled={busy}>Save SSO settings</button></div>}
           </form>

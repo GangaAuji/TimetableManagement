@@ -153,16 +153,13 @@ export function FacultyAttendancePage() {
         <Stat label="Present" value={stats.present} />
         <Stat label="Late" value={stats.late} />
         <Stat label="Absent" value={stats.absent} />
-        <div className="rounded-2xl border border-gray-200 bg-white p-4">
-          <p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Attendance</p>
-          <p className="mt-1 text-xl font-bold text-gray-800">{percentText(stats.percentage)}</p>
-        </div>
+        <Stat label="Attendance" value={percentText(stats.percentage)} />
       </div>
       <FailureNotice message={error} />
-      {!available ? <p className="text-sm text-gray-500">Faculty attendance is not available yet.</p> : null}
+      {!available ? <p className="text-sm text-gray-500">Not available yet</p> : null}
       <section className="rounded-2xl border border-gray-200 bg-white p-4">
         <h2 className="text-sm font-bold text-gray-800">Today’s snapshot</h2>
-        {today.length === 0 ? <p className="mt-2 text-sm text-gray-500">No faculty attendance marked today.</p> : (
+        {today.length === 0 ? <p className="mt-2 text-sm text-gray-500">None marked today</p> : (
           <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {today.map((shift) => (
               <div key={shift.shift} className="rounded-xl border border-gray-100 p-3">

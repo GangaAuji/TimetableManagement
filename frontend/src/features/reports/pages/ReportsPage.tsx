@@ -219,7 +219,7 @@ export function ReportsPage() {
           <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-2.5 text-indigo-600"><i className="fas fa-chart-pie" /></div>
           <div>
             <h2 className="text-sm font-bold text-gray-800">Generate a report</h2>
-            <p className="text-[10px] font-medium tracking-wide text-gray-500 uppercase">Large files run in the background so the page does not time out</p>
+            <p className="text-xs text-gray-500">Runs in the background</p>
           </div>
         </div>
         <FailureNotice message={error} />
@@ -346,7 +346,7 @@ export function ReportsPage() {
             </div>
           </div>
         ) : (
-          <p className="text-xs text-gray-500">You can review report jobs. Generating a new report needs export permission.</p>
+          <p className="text-xs text-gray-500">Export needs permission</p>
         )}
       </form>
 

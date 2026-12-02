@@ -170,7 +170,7 @@ export function SettingsPage() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Branding</h2>
-        <p className="text-xs text-gray-500">Titles, colors, and logos. The menu and top bar follow light or dark mode, and text stays readable on the color that matches that mode.</p>
+        <p className="text-xs text-gray-500">Titles, colors, and logos</p>
         {institutions.length > 0 && (
           <label className="mt-3 block text-xs font-semibold text-gray-700">Applies to
             <select
@@ -194,7 +194,7 @@ export function SettingsPage() {
             </span>
           </label>
         )}
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view these settings. Changing them needs the branding permission.</p>}
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <form id="branding-form" className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px]" onSubmit={(event) => void save(event)}>
         <div className="min-h-0 space-y-4 overflow-auto p-2">
@@ -210,7 +210,7 @@ export function SettingsPage() {
           </section>
           <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <h3 className="mb-1 text-xs font-bold tracking-wide text-gray-500 uppercase">Maintenance page</h3>
-            <p className="mb-3 text-xs text-gray-500">Shown to students, teachers, and visitors while maintenance mode is on. Leave a field blank to use the standard wording.</p>
+            <p className="mb-3 text-xs text-gray-500">Shown during maintenance</p>
             <div className="grid gap-3">
               {maintenanceFields.map(([key, label]) => (
                 <label key={key} className="block text-xs font-semibold text-gray-700">{label}
@@ -242,7 +242,7 @@ export function SettingsPage() {
           </section>
           <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <h3 className="mb-1 text-xs font-bold tracking-wide text-gray-500 uppercase">Logos</h3>
-            <p className="mb-3 text-xs text-gray-500">The login logo appears on the sign-in and registration pages. The site logo is the menu mark. The favicon is the browser tab icon.</p>
+            <p className="mb-3 text-xs text-gray-500">Login, menu, and tab</p>
             <div className="grid gap-4 md:grid-cols-3">
               {fileFields.map(([key, label]) => {
                 const current = staticAssetUrl(values[key])
@@ -259,7 +259,7 @@ export function SettingsPage() {
           </section>
           <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <h3 className="mb-3 text-xs font-bold tracking-wide text-gray-500 uppercase">Page backgrounds</h3>
-            <p className="mb-3 text-xs text-gray-500">Shown behind the sign-in and registration cards. Use a wide photo so the edges stay visible.</p>
+            <p className="mb-3 text-xs text-gray-500">Sign-in page background</p>
             <div className="grid gap-4 md:grid-cols-3">
               {backgroundFields.map(([key, label]) => {
                 const current = staticAssetUrl(values[key])
@@ -310,7 +310,7 @@ export function SettingsPage() {
               <div className="flex-1 bg-gray-100 p-3 text-[11px] text-gray-500">Page content stays on the light background.</div>
             </div>
           </div>
-          <p className="mt-3 text-[11px] leading-5 text-gray-500">The login logo is used on sign-in and registration. The favicon is the browser icon. Colors follow light or dark mode.</p>
+          <p className="mt-3 text-[11px] leading-5 text-gray-500">Login, tab, and colors</p>
         </aside>
       </form>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-white px-4 py-2">

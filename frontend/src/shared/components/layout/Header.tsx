@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ThemeModeButton } from '../ThemeModeButton'
+import type { NavCrumb } from '../../../features/navigation/admin-navigation'
 
 type HeaderProps = {
-  title: ReactNode
+  crumbs: NavCrumb[]
+  extra?: ReactNode
   onMenuToggle: () => void
-  /** Rendered between the title and the clock, e.g. the institution switcher. */
+  /** Rendered between the path and the clock, e.g. the institution switcher. */
   tools?: ReactNode
 }
 
@@ -18,7 +20,7 @@ function formatClock(date: Date) {
   return `${weekdays[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()} • ${hour12}:${minutes} ${suffix}`
 }
 
-export function Header({ title, onMenuToggle, tools }: HeaderProps) {
+export function Header({ crumbs, extra, onMenuToggle, tools }: HeaderProps) {
   const [clock, setClock] = useState(() => formatClock(new Date()))
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function Header({ title, onMenuToggle, tools }: HeaderProps) {
   }, [])
 
   return (
-    <header className="shell-header sticky top-0 z-30 px-2 py-3 shadow-sm">
+    <header className="shell-header sticky top-0 z-30 px-4 py-3 shadow-sm">
       <div className="flex items-center gap-2 sm:gap-3">
         <button
           id="sidebar-toggle"
@@ -38,7 +40,20 @@ export function Header({ title, onMenuToggle, tools }: HeaderProps) {
         >
           <i className="fas fa-bars text-lg" />
         </button>
-        <div className="min-w-0 flex-1 text-lg font-bold sm:text-xl">{title}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <nav aria-label="Location" className="flex min-w-0 items-center gap-1.5 text-sm">
+            {crumbs.map((crumb, index) => {
+              const last = index === crumbs.length - 1
+              return (
+                <span key={`${crumb.href}-${crumb.label}`} className="flex min-w-0 items-center gap-1.5">
+                  {index > 0 ? <i className="fas fa-chevron-right text-[9px] opacity-40" aria-hidden="true" /> : null}
+                  <span className={last ? 'truncate font-semibold' : 'truncate opacity-70'}>{crumb.label}</span>
+                </span>
+              )
+            })}
+          </nav>
+          {extra}
+        </div>
         <div className="flex shrink-0 items-center gap-2">
           {tools}
           <ThemeModeButton compact className="shell-chip px-2.5" />

@@ -58,7 +58,6 @@ export function SecurityPolicyPage() {
   const [ready, setReady] = useState(true)
   const [enabled, setEnabled] = useState(false)
   const [canChange, setCanChange] = useState(false)
-  const [currentIp, setCurrentIp] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
@@ -68,7 +67,6 @@ export function SecurityPolicyPage() {
     setReady(data.ready !== false)
     setEnabled(data.enabled === true)
     setCanChange(data.can_change === true)
-    setCurrentIp(safeText(data.current_ip, 45))
   }
 
   useEffect(() => {
@@ -110,11 +108,11 @@ export function SecurityPolicyPage() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Security policy</h2>
-        <p className="text-xs text-gray-500">Password rules, session limits, the admin network list, and a notice when someone signs in.</p>
-        {!ready && <p className="mt-2 text-xs text-gray-500">Apply the database upgrade before these rules can be saved.</p>}
-        {ready && !enabled && <p className="mt-2 text-xs text-gray-500">Turn on Security policy under Settings → Capabilities. Saved rules apply from the next sign-in.</p>}
-        {ready && enabled && <p className="mt-2 text-xs text-gray-500">These rules are on. They apply from the next sign-in.</p>}
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view this policy. Changing it needs the security policy permission.</p>}
+        <p className="text-xs text-gray-500">Passwords and sessions</p>
+        {!ready && <p className="mt-2 text-xs text-gray-500">Upgrade the database first</p>}
+        {ready && !enabled && <p className="mt-2 text-xs text-gray-500">Turn the feature on</p>}
+        {ready && enabled && <p className="mt-2 text-xs text-gray-500">Rules apply next sign-in</p>}
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <form className="min-h-0 flex-1 space-y-4 overflow-auto p-5" onSubmit={(event) => void save(event)}>
         <FailureNotice message={error} />
@@ -128,15 +126,15 @@ export function SecurityPolicyPage() {
           </label>
           <label className="block text-xs font-semibold text-gray-700">Password expiry, in days
             <input type="number" min={0} max={365} disabled={locked} value={policy.expiry_days} onChange={(event) => update({ expiry_days: Number(event.target.value) })} className={fieldClass()} />
-            <span className="mt-1 block font-normal text-gray-500">0 keeps a password until it is changed. Existing passwords with no recorded change are not expired.</span>
+            <span className="mt-1 block font-normal text-gray-500">Zero never expires</span>
           </label>
           <label className="block text-xs font-semibold text-gray-700">Idle timeout, in minutes
             <input type="number" min={0} max={720} disabled={locked} value={policy.idle_minutes} onChange={(event) => update({ idle_minutes: Number(event.target.value) })} className={fieldClass()} />
-            <span className="mt-1 block font-normal text-gray-500">0 leaves the session to its 7-day expiry.</span>
+            <span className="mt-1 block font-normal text-gray-500">Uses seven-day expiry</span>
           </label>
           <label className="block text-xs font-semibold text-gray-700">Concurrent sessions
             <input type="number" min={0} max={20} disabled={locked} value={policy.max_sessions} onChange={(event) => update({ max_sessions: Number(event.target.value) })} className={fieldClass()} />
-            <span className="mt-1 block font-normal text-gray-500">0 does not limit how many sessions stay open. A lower number ends the oldest ones.</span>
+            <span className="mt-1 block font-normal text-gray-500">Zero means no limit</span>
           </label>
         </section>
         <fieldset className="space-y-2">
@@ -150,7 +148,7 @@ export function SecurityPolicyPage() {
         </fieldset>
         <label className="block text-xs font-semibold text-gray-700">Admin network list
           <textarea rows={4} disabled={locked} value={policy.admin_ip_allowlist} maxLength={2000} onChange={(event) => update({ admin_ip_allowlist: event.target.value })} className={fieldClass()} placeholder="One address or network per line. Leave empty to allow every network." />
-          <span className="mt-1 block font-normal text-gray-500">Applies to Super Admin, Admin and HOD. Your current address is {currentIp || 'unknown'}. A list that excludes it cannot be saved.</span>
+          <span className="mt-1 block font-normal text-gray-500">Must include your address</span>
         </label>
         <label className="flex items-center gap-2 text-sm text-gray-700">
           <input type="checkbox" disabled={locked} checked={policy.sign_in_notice} onChange={(event) => update({ sign_in_notice: event.target.checked })} />

@@ -109,7 +109,7 @@ export function SemestersPage() {
   }
 
   return (
-    <Screen title="Semesters" subtitle="Periods inside an academic year" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, academic_year_id: years[0]?.id ?? null } })} /> : null}>
+    <Screen title="Semesters" subtitle="Parts of a year" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, academic_year_id: years[0]?.id ?? null } })} /> : null}>
       <Banners error={error} notice={notice} />
       <Table headers={['Semester', 'Year', 'Dates', 'Class', 'Actions']} count={rows.length} loading={loading} empty="No semesters found.">
         {rows.map((row) => (

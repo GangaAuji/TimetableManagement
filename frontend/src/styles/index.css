@@ -65,6 +65,66 @@
   color: var(--header-muted, #4b5563);
 }
 
+.stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, var(--stat, var(--color-accent)) 26%, #e5e7eb);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--stat, var(--color-accent)) 18%, #fff) 0%, #fff 62%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--stat, var(--color-accent)) 20%, transparent);
+}
+
+.stat-card-icon {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--stat, var(--color-accent));
+  color: #fff;
+  font-size: 0.85rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.stat-card-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--stat, var(--color-accent)) 72%, #374151);
+}
+
+.stat-card-value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.15;
+  color: #111827;
+}
+
+.stat-card-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #6b7280;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -77,6 +137,23 @@ html.dark {
 html.dark body {
   background-color: #0e1522;
   color: #e8edf3;
+}
+
+html.dark .stat-card {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--stat, var(--color-accent)) 30%, #172033) 0%, #172033 64%);
+  border-color: color-mix(in srgb, var(--stat, var(--color-accent)) 42%, #24324a);
+}
+
+html.dark .stat-card-label {
+  color: color-mix(in srgb, var(--stat, #a7f3d0) 55%, #e8edf3);
+}
+
+html.dark .stat-card-value {
+  color: #e8edf3;
+}
+
+html.dark .stat-card-note {
+  color: #a8b3c7;
 }
 
 html.dark .bg-white,
@@ -126,6 +203,104 @@ html.dark .bg-gray-900 {
 html.dark .hover\:bg-black:hover {
   background-color: #ffffff;
   color: #111827;
+}
+
+button.bg-gray-900,
+a.bg-gray-900,
+label.bg-gray-900,
+button.bg-indigo-600,
+a.bg-indigo-600,
+button.bg-blue-600,
+a.bg-blue-600,
+button.bg-green-600,
+a.bg-green-600,
+button.bg-indigo-700,
+.bg-indigo-600,
+.bg-indigo-500,
+.bg-indigo-400,
+div.bg-blue-600,
+div.bg-green-600,
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--accent-fg, #ffffff);
+  border-color: transparent;
+}
+
+button.bg-gray-900:hover,
+a.bg-gray-900:hover,
+button.bg-indigo-600:hover,
+a.bg-indigo-600:hover,
+button.bg-blue-600:hover,
+a.bg-blue-600:hover,
+button.bg-green-600:hover,
+a.bg-green-600:hover,
+button.hover\:bg-indigo-700:hover,
+a.hover\:bg-indigo-700:hover,
+button.hover\:bg-blue-700:hover,
+a.hover\:bg-blue-700:hover,
+button.hover\:bg-green-700:hover,
+a.hover\:bg-green-700:hover,
+.btn-primary:hover {
+  background-color: var(--color-brand-accent);
+  color: var(--accent-fg, #ffffff);
+}
+
+html.dark button.bg-gray-900,
+html.dark a.bg-gray-900,
+html.dark label.bg-gray-900,
+html.dark button.bg-indigo-700,
+html.dark button.bg-indigo-600,
+html.dark a.bg-indigo-600,
+html.dark button.bg-blue-600,
+html.dark a.bg-blue-600,
+html.dark button.bg-green-600,
+html.dark a.bg-green-600,
+html.dark .bg-indigo-600,
+html.dark .bg-indigo-500,
+html.dark .bg-indigo-400,
+html.dark div.bg-blue-600,
+html.dark div.bg-green-600,
+html.dark .btn-primary,
+html.dark button.bg-gray-900:hover,
+html.dark a.bg-gray-900:hover,
+html.dark button.hover\:bg-black:hover,
+html.dark a.hover\:bg-black:hover,
+html.dark button.bg-indigo-600:hover,
+html.dark a.bg-indigo-600:hover,
+html.dark button.hover\:bg-indigo-700:hover,
+html.dark a.hover\:bg-indigo-700:hover,
+html.dark button.bg-blue-600:hover,
+html.dark a.bg-blue-600:hover,
+html.dark button.hover\:bg-blue-700:hover,
+html.dark a.hover\:bg-blue-700:hover,
+html.dark button.bg-green-600:hover,
+html.dark a.bg-green-600:hover,
+html.dark button.hover\:bg-green-700:hover,
+html.dark a.hover\:bg-green-700:hover,
+html.dark .btn-primary:hover {
+  background-color: var(--color-accent);
+  color: var(--accent-fg, #ffffff);
+  border-color: transparent;
+}
+
+html.dark button.bg-gray-900:hover,
+html.dark a.bg-gray-900:hover,
+html.dark button.hover\:bg-black:hover,
+html.dark a.hover\:bg-black:hover,
+html.dark button.bg-indigo-600:hover,
+html.dark a.bg-indigo-600:hover,
+html.dark button.hover\:bg-indigo-700:hover,
+html.dark a.hover\:bg-indigo-700:hover,
+html.dark button.bg-blue-600:hover,
+html.dark a.bg-blue-600:hover,
+html.dark button.hover\:bg-blue-700:hover,
+html.dark a.hover\:bg-blue-700:hover,
+html.dark button.bg-green-600:hover,
+html.dark a.bg-green-600:hover,
+html.dark button.hover\:bg-green-700:hover,
+html.dark a.hover\:bg-green-700:hover,
+html.dark .btn-primary:hover {
+  background-color: var(--color-brand-accent);
 }
 
 html.dark .text-gray-900,

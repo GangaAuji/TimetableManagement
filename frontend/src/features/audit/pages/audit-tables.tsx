@@ -272,7 +272,7 @@ export function AuditLogsPage() {
       {activity && (
         <Dialog title={`${activity.username} activity`} onClose={() => setActivity(null)}>
           <p className="text-sm text-gray-600">{activity.role}</p>
-          {activity.lines.length === 0 ? <p className="mt-3 text-sm text-gray-500">No activity in the last 30 days.</p> : (
+          {activity.lines.length === 0 ? <p className="mt-3 text-sm text-gray-500">No recent activity</p> : (
             <ul className="mt-3 space-y-1 text-sm text-gray-700">{activity.lines.map((line) => <li key={line}>{line}</li>)}</ul>
           )}
         </Dialog>
@@ -367,7 +367,7 @@ export function AuditSessionsPage() {
       <TablePager page={table.page} totalPages={totalPages} pageSize={perPage} onPage={table.setPage} onPageSize={(size) => { setPerPage(size); table.setPage(1) }} />
       {pending && (
         <Dialog title="Revoke session?" onClose={() => setPending('')}>
-          <p className="text-sm text-gray-600">This signs that browser out.</p>
+          <p className="text-sm text-gray-600">Signs that browser out</p>
           <button type="button" disabled={saving} className="mt-4 rounded bg-red-600 px-4 py-2 text-sm text-white" onClick={() => void revoke()}>Revoke</button>
         </Dialog>
       )}

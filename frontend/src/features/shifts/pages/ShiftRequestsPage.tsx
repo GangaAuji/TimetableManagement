@@ -115,7 +115,7 @@ export function ShiftRequestsPage() {
       <div className="flex shrink-0 flex-col justify-between gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:flex-row md:items-center">
         <div>
           <h2 className="text-lg font-bold text-gray-800">Shift Change Requests</h2>
-          <p className="text-xs text-gray-500">Review and respond to faculty shift modification requests</p>
+          <p className="text-xs text-gray-500">Review shift changes</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-2">

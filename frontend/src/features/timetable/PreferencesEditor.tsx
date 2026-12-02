@@ -86,7 +86,7 @@ export function PreferencesEditor({ path, compact = false }: { path: string; com
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-gray-800">Timetable preferences</h3>
-          <p className="text-xs text-gray-500">Windows to avoid or prefer. These are wishes, not blocks: the solver pays a cost to break them (weight 1 mild to 5 strong). Use Availability for hard limits.</p>
+          <p className="text-xs text-gray-500">Soft time preferences</p>
         </div>
         {canChange && loaded && (
           <div className="flex gap-2">

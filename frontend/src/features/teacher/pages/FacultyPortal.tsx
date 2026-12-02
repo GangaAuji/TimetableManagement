@@ -5,6 +5,7 @@ import { apiRequest } from '../../../shared/api/client'
 import { todayInput } from '../../../shared/dates'
 import { FailureNotice, SuccessNotice, WarningNotice } from '../../../shared/components/success-notice'
 import { displayValue, messageFrom, postJson, useCapability } from '../../../shared/components/data-list'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 import { PreferencesEditor } from '../../timetable/PreferencesEditor'
 
 const field = 'mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-gray-400'
@@ -106,7 +107,7 @@ export function MyAvailabilityPage() {
   return (
     <form className="flex flex-col gap-2" onSubmit={(event) => { event.preventDefault(); void save() }}>
       <div className="sticky top-0 z-10 flex flex-col gap-2 rounded-2xl border border-gray-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-600">Tick the days you can teach, then set the times.</p>
+        <p className="text-sm text-gray-600">Set days and times</p>
         <button type="submit" className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white">Save availability</button>
       </div>
       <Banner notice={notice} />
@@ -298,7 +299,7 @@ export function MyProxyPage() {
       <form className={`${card} space-y-3 p-4`} onSubmit={(event) => void submit(event)}>
         <div>
           <h2 className="text-sm font-bold text-gray-800">Ask for a substitute</h2>
-          <p className="mt-1 text-xs text-gray-500">Pick the class and the day you cannot take it. An administrator assigns or approves the proxy.</p>
+          <p className="mt-1 text-xs text-gray-500">Request a class proxy</p>
         </div>
         <Banner notice={notice} />
         <label className={labelClass}>Class
@@ -317,19 +318,19 @@ export function MyProxyPage() {
             {proxies.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
           </select>
         </label>
-        <p className="text-xs text-gray-400">Leave this open if you do not have someone in mind.</p>
+        <p className="text-xs text-gray-400">Any faculty is fine</p>
         <button type="submit" className="w-full rounded-xl bg-gray-900 py-2.5 text-sm font-bold text-white">Submit request</button>
       </form>
       <section className="flex flex-col gap-2">
         <div className="grid grid-cols-3 gap-2">
-          <div className={`${card} px-3 py-2`}><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Requests</p><p className="text-lg font-bold text-gray-800">{logs.length}</p></div>
-          <div className={`${card} px-3 py-2`}><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Waiting</p><p className="text-lg font-bold text-amber-700">{pending}</p></div>
-          <div className={`${card} px-3 py-2`}><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Approved</p><p className="text-lg font-bold text-emerald-700">{approved}</p></div>
+          <StatCard label="Requests" value={logs.length} tone={statTones.sky} icon="fa-paper-plane" />
+          <StatCard label="Waiting" value={pending} tone={statTones.amber} icon="fa-clock" />
+          <StatCard label="Approved" value={approved} tone={statTones.green} icon="fa-check" />
         </div>
         {logs.length === 0 ? (
           <section className={`${card} px-4 py-10 text-center`}>
             <p className="text-sm font-semibold text-gray-800">No proxy requests yet</p>
-            <p className="mt-1 text-xs text-gray-500">When you submit one, its status will show here.</p>
+            <p className="mt-1 text-xs text-gray-500">Status shows here</p>
           </section>
         ) : logs.map((log, index) => (
           <article key={`${log.date}-${log.subject}-${log.start_time}-${index}`} className={`${card} p-4`}>
@@ -418,7 +419,7 @@ export function TeacherAttendancePage() {
   return (
     <div className="flex flex-col gap-2">
       <div className={`${card} flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between`}>
-        <div><h2 className="text-sm font-bold text-gray-800">Your lectures</h2><p className="text-xs text-gray-500">{today || 'Mark the class you are teaching'}</p></div>
+        <div><h2 className="text-sm font-bold text-gray-800">Your lectures</h2><p className="text-xs text-gray-500">{today || 'Mark this class'}</p></div>
         <span className="w-fit rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{marked} marked today</span>
       </div>
       <FailureNotice message={error} />
@@ -573,7 +574,7 @@ export function MarkAttendancePage() {
       <WarningNotice message={cancelled ? "This lecture is recorded as cancelled. It is not counted in anyone's attendance." : ''} />
       {cancelled ? (
         <div className="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between">
-          <span>This lecture is recorded as cancelled. It is not counted in anyone's attendance.</span>
+          <span>Not counted in attendance</span>
           <button type="button" onClick={() => void undoCancel()} className="rounded-lg border border-amber-300 px-3 py-2 text-xs font-bold text-amber-800">Undo cancellation</button>
         </div>
       ) : !already ? (
@@ -595,7 +596,7 @@ export function MarkAttendancePage() {
           {deviceCode ? (
             <p className="text-sm text-gray-700">Device code <span className="rounded bg-gray-900 px-2 py-0.5 font-mono text-base font-bold tracking-widest text-white">{deviceCode.code}</span> <span className="block text-xs text-gray-500 sm:inline">valid until {deviceCode.expires} UTC</span></p>
           ) : (
-            <p className="text-xs text-gray-600">Open this lecture if a face-attendance device should mark only this class.</p>
+            <p className="text-xs text-gray-600">For face attendance devices</p>
           )}
           {deviceCode ? (
             <button type="button" onClick={() => void closeForDevice()} className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700">Close for device</button>
@@ -756,7 +757,7 @@ export function AttendanceHistoryPage() {
         <header className="flex flex-col gap-3 border-b border-gray-100 px-4 py-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="text-sm font-bold text-gray-800">Students</h2>
-            <p className="text-xs text-gray-500">Figures for the dates above, across every lecture of yours the student is in. A dash means nothing countable yet.</p>
+            <p className="text-xs text-gray-500">Attendance in this range</p>
           </div>
           <form onSubmit={applyRange} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <label className={labelClass}>From
@@ -768,7 +769,7 @@ export function AttendanceHistoryPage() {
             <button type="submit" className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white">Apply</button>
           </form>
         </header>
-        {students.length === 0 ? <p className="px-4 py-8 text-sm text-gray-500">No student is in this lecture's roster.</p> : (
+        {students.length === 0 ? <p className="px-4 py-8 text-sm text-gray-500">No students here</p> : (
           <>
             <ul className="divide-y divide-gray-100 md:hidden">
               {students.map((student) => (

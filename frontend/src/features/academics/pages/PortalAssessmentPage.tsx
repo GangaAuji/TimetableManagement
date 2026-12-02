@@ -51,7 +51,7 @@ export function StudentInternalsPage() {
   }, [enabled])
 
   return (
-    <Screen title="Internal marks" subtitle={enabled ? 'Marks appear here after the component is locked.' : 'Internal assessment is switched off.'}>
+    <Screen title="Internal marks" subtitle={enabled ? 'Locked marks only' : 'Feature is switched off'}>
       <Banners error={error} notice="" />
       {loading || !enabled ? null : subjects.length === 0 ? <p className="text-sm text-gray-500">No locked marks yet.</p> : (
         <div className="space-y-3">
@@ -138,9 +138,9 @@ export function TeacherInternalsPage() {
 
   const choices = subjects.flatMap((subject) => subject.components.map((row) => ({ ...row, subject: subject.name })))
   return (
-    <Screen title="Internal marks" subtitle={enabled ? 'Enter marks for a subject you teach. Locking is done by the head of department.' : 'Internal assessment is switched off.'}>
+    <Screen title="Internal marks" subtitle={enabled ? 'Enter subject marks' : 'Feature is switched off'}>
       <Banners error={error} notice={notice} />
-      {loading || !enabled ? null : choices.length === 0 ? <p className="text-sm text-gray-500">No components on your allocated subjects yet.</p> : (
+      {loading || !enabled ? null : choices.length === 0 ? <p className="text-sm text-gray-500">No components yet</p> : (
         <section className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
           <select className={input} value={componentId || ''} onChange={(event) => setComponentId(Number(event.target.value))}>
             <option value="">Choose a component</option>

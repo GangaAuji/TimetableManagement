@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSetPageHeader } from '../../../app/page-header'
 import { apiRequest } from '../../../shared/api/client'
 import { messageFrom, postJson } from '../../../shared/components/data-list'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 import { Dialog } from '../../../shared/components/dialog'
 import { todayInput } from '../../../shared/dates'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
@@ -100,11 +101,6 @@ function pageWindow(page: number, total: number) {
   const pages: number[] = []
   for (let number = start; number <= end; number += 1) pages.push(number)
   return pages
-}
-
-function share(part: number, total: number) {
-  if (total <= 0) return 0
-  return Math.min(100, Math.round((part / total) * 100))
 }
 
 export function ProxyPage() {
@@ -217,27 +213,19 @@ export function ProxyPage() {
   }
 
   const cards = [
-    { label: 'Total', value: summary.total, color: 'text-gray-800', bar: 'bg-blue-600', track: 'bg-blue-100', width: 100 },
-    { label: 'Assigned', value: summary.assigned, color: 'text-green-600', bar: 'bg-green-500', track: 'bg-green-100', width: share(summary.assigned, summary.total) },
-    { label: 'Unassigned', value: summary.unassigned, color: 'text-red-600', bar: 'bg-red-500', track: 'bg-red-100', width: share(summary.unassigned, summary.total) },
-    { label: 'Pending', value: summary.pending, color: 'text-yellow-600', bar: 'bg-yellow-500', track: 'bg-yellow-100', width: 100 },
-    { label: 'Approved', value: summary.approved, color: 'text-emerald-600', bar: 'bg-emerald-500', track: 'bg-emerald-100', width: 100 },
-    { label: 'Rejected', value: summary.rejected, color: 'text-gray-600', bar: 'bg-gray-500', track: 'bg-gray-100', width: 100 },
+    { label: 'Total', value: summary.total, tone: statTones.sky, icon: 'fa-list' },
+    { label: 'Assigned', value: summary.assigned, tone: statTones.green, icon: 'fa-user-check' },
+    { label: 'Unassigned', value: summary.unassigned, tone: statTones.rose, icon: 'fa-user-times' },
+    { label: 'Pending', value: summary.pending, tone: statTones.amber, icon: 'fa-clock' },
+    { label: 'Approved', value: summary.approved, tone: statTones.green, icon: 'fa-check' },
+    { label: 'Rejected', value: summary.rejected, tone: statTones.slate, icon: 'fa-ban' },
   ]
 
   return (
     <section className="flex flex-1 flex-col gap-2">
       <div className="grid shrink-0 grid-cols-2 gap-2 lg:grid-cols-6">
         {cards.map((card) => (
-          <div key={card.label} className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
-            <p className="mb-1 text-[10px] font-bold tracking-wider text-gray-400 uppercase">{card.label}</p>
-            <div className="flex items-end justify-between">
-              <span className={`text-xl font-bold ${card.color}`}>{card.value}</span>
-              <div className={`h-1.5 w-12 overflow-hidden rounded-full ${card.track}`}>
-                <div className={`h-full ${card.bar}`} style={{ width: `${card.width}%` }} />
-              </div>
-            </div>
-          </div>
+          <StatCard key={card.label} label={card.label} value={card.value} tone={card.tone} icon={card.icon} />
         ))}
       </div>
 
@@ -327,7 +315,7 @@ export function ProxyPage() {
                       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gray-50">
                         <i className="fas fa-search text-gray-300" />
                       </div>
-                      <p className="text-xs font-medium">No proxy records match your filters.</p>
+                      <p className="text-xs font-medium">No matching records</p>
                     </div>
                   </td>
                 </tr>
@@ -449,7 +437,7 @@ export function ProxyPage() {
               ))}
             </select>
           </label>
-          {!choicesLoading && choices.length === 0 && <p className="mt-2 text-xs text-gray-500">No other faculty teaches this subject.</p>}
+          {!choicesLoading && choices.length === 0 && <p className="mt-2 text-xs text-gray-500">Nobody else teaches it</p>}
           <label className="mt-4 block" htmlFor="proxy-note">
             <span className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Note</span>
             <textarea id="proxy-note" rows={3} maxLength={200} value={note} onChange={(event) => setNote(event.target.value)} className={`${fieldClass} mt-1 w-full`} placeholder="Optional note for the faculty" />

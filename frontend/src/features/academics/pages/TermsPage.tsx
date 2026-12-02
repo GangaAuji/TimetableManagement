@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useSetPageHeader } from '../../../app/page-header'
 import { useCapability } from '../../../shared/components/data-list'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
 import { asId, permissionsOf, readList, sendJson, type Option, type Permissions } from '../api'
 import { AddButton, Banners, Dialog, fieldClass, messageFrom, RowActions, Screen, Table } from '../ui'
@@ -144,13 +145,13 @@ export function TermsPage() {
   const semesterChoices = semesters.filter((semester) => !yearId || semester.academicYearId === yearId)
 
   return (
-    <Screen title="Academic calendar" subtitle="Teaching, exam, break and internship terms. The timetable is generated only inside teaching terms." action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
+    <Screen title="Academic calendar" subtitle="Teaching and exam terms" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
       <Banners error={error} notice={notice} />
       {totals && (
         <section className="grid grid-cols-3 gap-2">
-          <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3"><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Scheduled</p><p className="text-lg font-bold text-gray-800">{totals.scheduled}</p><p className="text-[11px] text-gray-500">Teaching-day slots, {totals.from} – {totals.to}</p></div>
-          <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3"><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Conducted</p><p className="text-lg font-bold text-gray-800">{totals.conducted}</p><p className="text-[11px] text-gray-500">Lectures held</p></div>
-          <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3"><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Attended</p><p className="text-lg font-bold text-gray-800">{totals.attended}</p><p className="text-[11px] text-gray-500">Present or late marks</p></div>
+          <StatCard label="Scheduled" value={totals.scheduled} note={`Teaching-day slots, ${totals.from} – ${totals.to}`} tone={statTones.sky} icon="fa-calendar-alt" />
+          <StatCard label="Conducted" value={totals.conducted} note="Lectures held" tone={statTones.accent} icon="fa-chalkboard" />
+          <StatCard label="Attended" value={totals.attended} note="Present or late marks" tone={statTones.green} icon="fa-user-check" />
         </section>
       )}
       <Table headers={['Term', 'Kind', 'Dates', 'Year', 'Actions']} count={rows.length} loading={loading} empty="No terms yet. Until you add one, timetables and attendance keep today's behaviour.">

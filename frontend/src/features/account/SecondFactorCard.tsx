@@ -46,7 +46,7 @@ async function post(path: string, payload: Record<string, string>) {
 export function RecoveryCodes({ codes }: { codes: string[] }) {
   return (
     <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-      <p className="text-xs text-amber-900">Save these recovery codes somewhere safe. Each one signs you in once, and they will not be shown again.</p>
+      <p className="text-xs text-amber-900">Each code works once</p>
       <ul className="mt-2 grid grid-cols-2 gap-1 font-mono text-sm text-gray-900">
         {codes.map((code) => <li key={code}>{code}</li>)}
       </ul>
@@ -66,7 +66,7 @@ function SetupKey({ setup }: { setup: Setup }) {
   }
   return (
     <div className="rounded-lg bg-gray-50 p-3 text-xs text-gray-700">
-      <p>In your authenticator app, choose “enter a setup key”. The account is time-based and uses 6 digits.</p>
+      <p>Time-based, six digits</p>
       <p className="mt-2">Account <span className="font-semibold text-gray-900">{setup.account || 'your username'}</span></p>
       <p className="mt-1 font-mono text-sm tracking-wide text-gray-900">{grouped(setup.secret)}</p>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -202,7 +202,7 @@ export function SecondFactorCard() {
       <FailureNotice message={error} />
       <SuccessNotice message={saved} />
       {!status.ready ? (
-        <p className="text-xs text-amber-800">Second factor is switched on, and it starts working after the database migration is applied.</p>
+        <p className="text-xs text-amber-800">Apply the database upgrade</p>
       ) : null}
       {status.ready && status.enrolled ? (
         <p className="text-xs text-gray-600">

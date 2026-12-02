@@ -20,19 +20,51 @@ import {
 const emptyPermissions: CoursePermissions = { add: false, change: false, delete: false }
 const courseColumns: TableColumnSpec[] = [
   { key: 'name', label: 'Course' },
-  { key: 'code', label: 'Code' },
   { key: 'program', label: 'Program' },
   { key: 'department_name', label: 'Department', className: 'hidden md:table-cell' },
   { key: 'duration', label: 'Duration', className: 'hidden lg:table-cell' },
-  { key: 'stats', label: 'Stats', className: 'hidden text-center sm:table-cell' },
+  { key: 'stats', label: 'Subjects / batches', className: 'hidden text-center sm:table-cell' },
   { key: 'status', label: 'Status', className: 'text-center' },
 ]
 
 function courseValue(course: CourseRecord, key: string) {
+  if (key === 'name') return `${course.name} ${course.code}`
   if (key === 'duration') return `${course.duration_years} years ${course.total_semesters} semesters`
   if (key === 'stats') return `${course.subject_count} subjects ${course.batch_count} batches`
   if (key === 'status') return course.is_active ? 'Active' : 'Inactive'
   return course[key as keyof CourseRecord]
+}
+
+function courseCell(course: CourseRecord, key: string) {
+  if (key === 'name') {
+    return (
+      <div className="flex flex-col">
+        <span className="leading-tight font-semibold text-gray-900">{course.name}</span>
+        <span className="mt-0.5 font-mono text-[10px] text-gray-500">{course.code || '—'}</span>
+      </div>
+    )
+  }
+  if (key === 'program') {
+    return (
+      <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${course.program === 'UG' ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-purple-200 bg-purple-50 text-purple-700'}`}>
+        {course.program || '—'}
+      </span>
+    )
+  }
+  if (key === 'department_name') return <span className="text-xs text-gray-600">{course.department_name || '—'}</span>
+  if (key === 'duration') {
+    return <span className="text-xs text-gray-600">{course.duration_years} Yrs <span className="mx-1 text-gray-300">|</span> {course.total_semesters} Sem</span>
+  }
+  if (key === 'stats') {
+    return (
+      <div className="flex justify-center gap-3 text-[10px] text-gray-500">
+        <span title="Subjects" className="flex items-center"><i className="fas fa-book mr-1 text-gray-400" />{course.subject_count}</span>
+        <span title="Batches" className="flex items-center"><i className="fas fa-layer-group mr-1 text-gray-400" />{course.batch_count}</span>
+      </div>
+    )
+  }
+  if (course.is_active) return <span className="inline-flex rounded bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">Active</span>
+  return <span className="inline-flex rounded bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">Inactive</span>
 }
 const emptyDraft: CourseDraft = {
   name: '',
@@ -161,7 +193,7 @@ export function CoursesPage() {
           <div className="flex w-full items-center justify-between xl:w-auto">
             <div>
               <h2 className="text-base font-bold text-gray-800">Course List</h2>
-              <p className="text-[10px] tracking-wide text-gray-500 uppercase">Manage Programs & Curriculum</p>
+              <p className="text-xs text-gray-500">Programs and curriculum</p>
             </div>
             {permissions.add ? (
               <button type="button" className="rounded bg-green-600 px-3 py-1.5 text-xs text-white shadow hover:bg-green-700 xl:hidden" onClick={() => setEditor({ id: null, draft: { ...emptyDraft, department_id: departments[0]?.id ?? null } })}>
@@ -199,48 +231,23 @@ export function CoursesPage() {
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white text-sm">
               {loading ? (
-                <tr><td colSpan={8} className="px-6 py-8 text-center text-sm text-gray-500">Loading courses…</td></tr>
+                <tr><td colSpan={courseColumns.length + 1} className="px-6 py-8 text-center text-sm text-gray-500">Loading courses…</td></tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-6 py-8 text-center text-sm text-gray-500">
+                  <td colSpan={courseColumns.length + 1} className="px-6 py-8 text-center text-sm text-gray-500">
                     <i className="fas fa-folder-open mb-2 block text-3xl text-gray-300" />
                     No courses found.
                   </td>
                 </tr>
               ) : table.rows.length === 0 ? (
-                <tr><td colSpan={8} className="px-6 py-8 text-center text-sm text-gray-500">No courses match these filters.</td></tr>
+                <tr><td colSpan={courseColumns.length + 1} className="px-6 py-8 text-center text-sm text-gray-500">No courses match these filters.</td></tr>
               ) : table.rows.map((course) => (
                 <tr key={course.id} className="group transition-colors hover:bg-green-50">
-                  <td className="px-4 py-2">
-                    <div className="flex flex-col">
-                      <span className="leading-tight font-semibold text-gray-900">{course.name}</span>
-                      <span className="mt-0.5 font-mono text-[10px] text-gray-500">{course.code || '-'}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-2">
-                    <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${course.program === 'UG' ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-purple-200 bg-purple-50 text-purple-700'}`}>
-                      {course.program || '—'}
-                    </span>
-                  </td>
-                  <td className="hidden px-4 py-2 text-xs text-gray-600 md:table-cell">{course.department_name}</td>
-                  <td className="hidden px-4 py-2 text-xs text-gray-600 lg:table-cell">
-                    {course.duration_years} Yrs <span className="mx-1 text-gray-300">|</span> {course.total_semesters} Sem
-                  </td>
-                  <td className="hidden px-4 py-2 text-center sm:table-cell">
-                    <div className="flex justify-center gap-3 text-[10px] text-gray-500">
-                      <span title="Subjects" className="flex items-center"><i className="fas fa-book mr-1 text-gray-400" />{course.subject_count}</span>
-                      <span title="Batches" className="flex items-center"><i className="fas fa-layer-group mr-1 text-gray-400" />{course.batch_count}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-2 text-center">
-                    {course.is_active ? (
-                      <span className="inline-flex rounded bg-green-100 px-2 py-0.5 text-[10px] font-medium text-green-800">Active</span>
-                    ) : (
-                      <span className="inline-flex rounded bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600">Inactive</span>
-                    )}
-                  </td>
+                  {courseColumns.map((column) => (
+                    <td key={column.key} className={`px-4 py-2 ${column.className || ''}`}>{courseCell(course, column.key)}</td>
+                  ))}
                   <td className="px-4 py-2 text-right whitespace-nowrap">
-                    <div className="flex justify-end gap-2 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">
+                    <div className="flex justify-end gap-2">
                       {permissions.change ? (
                         <button type="button" title="Edit" className="rounded border border-transparent p-1.5 text-blue-600 hover:border-blue-200 hover:bg-blue-50" onClick={() => void openEdit(course.id)}>
                           <i className="fas fa-edit text-xs" />

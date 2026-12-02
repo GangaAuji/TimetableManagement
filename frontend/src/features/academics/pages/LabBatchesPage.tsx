@@ -186,7 +186,7 @@ export function LabBatchesPage() {
   const siblingName = (id: number | null) => (id === null ? '' : roster?.siblings.find((s) => s.id === id)?.name || (id === roster?.group.id ? roster.group.name : `#${id}`))
 
   return (
-    <Screen title="Lab Batches" subtitle="Groups a division is split into for practicals" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? null, class_id: classes[0]?.id ?? null, academic_year_id: years[0]?.id ?? null } })} /> : null}>
+    <Screen title="Lab Batches" subtitle="Practical student groups" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? null, class_id: classes[0]?.id ?? null, academic_year_id: years[0]?.id ?? null } })} /> : null}>
       <Banners error={error} notice={notice} />
       <Table headers={['Batch', 'Course', 'Cohort', 'Students', 'Slots', 'Actions']} count={rows.length} loading={loading} empty="No lab batches yet. Add two or more per division, then assign students.">
         {rows.map((row) => (
@@ -208,7 +208,7 @@ export function LabBatchesPage() {
             <label className="text-xs font-semibold">Name<input required maxLength={20} placeholder="A1" value={editor.draft.name} onChange={(event) => setEditor({ ...editor, draft: { ...editor.draft, name: event.target.value } })} className={fieldClass()} /></label>
             <label className="text-xs font-semibold">Capacity<input type="number" min={1} max={500} value={editor.draft.capacity ?? ''} onChange={(event) => setEditor({ ...editor, draft: { ...editor.draft, capacity: event.target.value ? Number(event.target.value) : null } })} className={fieldClass()} /></label>
             {editor.id ? (
-              <p className="col-span-2 text-xs text-gray-500">The class, division and year cannot change once a batch exists; add a new batch instead.</p>
+              <p className="col-span-2 text-xs text-gray-500">Fixed once saved</p>
             ) : (
               <>
                 <label className="col-span-2 text-xs font-semibold">Course<select required value={editor.draft.course_id ?? ''} onChange={(event) => setEditor({ ...editor, draft: { ...editor.draft, course_id: Number(event.target.value) } })} className={fieldClass()}>{courses.map((course) => <option key={course.id} value={course.id}>{course.name}</option>)}</select></label>

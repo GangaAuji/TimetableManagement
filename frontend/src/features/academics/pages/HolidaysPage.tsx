@@ -93,7 +93,7 @@ export function HolidaysPage() {
   }
 
   return (
-    <Screen title="Holidays" subtitle="Date-specific and weekly recurring holidays" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
+    <Screen title="Holidays" subtitle="One-off and weekly" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
       <Banners error={error} notice={notice} />
       <Table headers={['Holiday', 'When', 'Program', 'Actions']} count={rows.length} loading={loading} empty="No holidays found.">
         {rows.map((row) => (

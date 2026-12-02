@@ -103,7 +103,7 @@ function GuardedOutlet({ session }: { session: Extract<SessionInfo, { authentica
     return (
       <section className="mx-auto max-w-lg rounded-2xl border border-gray-200 bg-white px-6 py-10 text-center shadow-sm">
         <h2 className="text-base font-bold text-gray-800">You do not have permission to open this page.</h2>
-        <p className="mt-2 text-sm text-gray-500">The menu lists the pages this account is allowed to use.</p>
+        <p className="mt-2 text-sm text-gray-500">Pages you can open</p>
       </section>
     )
   }

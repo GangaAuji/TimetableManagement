@@ -237,7 +237,7 @@ export function DataTableHead({
       <tr>
         {leading}
         {columns.map((column) => (
-          <th key={column.key} className={`px-4 py-2.5 text-left text-[10px] font-bold tracking-wider text-gray-400 uppercase ${column.className || ''}`}>
+          <th key={column.key} className={`px-4 py-2.5 text-[10px] font-bold tracking-wider text-gray-400 uppercase ${column.className?.includes('text-center') || column.className?.includes('text-right') ? '' : 'text-left'} ${column.className || ''}`}>
             {column.sortable === false ? column.label : (
               <button type="button" onClick={() => onSort(column.key)} className="inline-flex items-center gap-1 hover:text-indigo-600">
                 {column.label}

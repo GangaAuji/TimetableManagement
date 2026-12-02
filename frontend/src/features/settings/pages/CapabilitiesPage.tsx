@@ -115,11 +115,9 @@ export function CapabilitiesPage() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Capabilities</h2>
-        <p className="text-xs text-gray-500">
-          Optional features for this institution. Everything here is off until switched on, and the core (sign-in, attendance, timetable, reports) works without any of them.
-        </p>
-        {!tableExists && <p className="mt-2 text-xs font-semibold text-amber-700">The capabilities table is missing. Apply the database migrations before switching features on.</p>}
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view these switches. Changing them needs the settings permission.</p>}
+        <p className="text-xs text-gray-500">Optional institution features</p>
+        {!tableExists && <p className="mt-2 text-xs font-semibold text-amber-700">Database upgrade needed</p>}
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <div className="min-h-0 flex-1 space-y-4 overflow-auto p-2">
         {groups.map((group) => (

@@ -132,7 +132,7 @@ export function ShiftsPage() {
   return (
     <section className="flex flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-500">Name, hours, and who is assigned to each pattern.</p>
+        <p className="text-sm text-gray-500">Hours and assignments</p>
         <div className="flex gap-2">
           <Link to="/admin/shifts/availability" className="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-700">Faculty availability</Link>
           {canAdd ? <button type="button" className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => { setEditing(null); setDraft(emptyDraft) }}>Add shift</button> : null}

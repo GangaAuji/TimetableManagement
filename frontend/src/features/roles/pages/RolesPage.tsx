@@ -140,7 +140,7 @@ export function RolesPage() {
             <label className="text-xs font-semibold text-gray-700">Hierarchy level
               <input required type="number" min={1} max={99} value={lockedLevel ? '1' : level} disabled={lockedLevel} onChange={(event) => setLevel(event.target.value)} className={fieldClass()} />
             </label>
-            <p className="text-xs text-gray-500">Super Admin is 1. Use 2, 3, 4, and so on for the roles under it. The same numbers work for a college or a school.</p>
+            <p className="text-xs text-gray-500">Lower numbers rank higher</p>
             <FailureNotice message={error} />
             <button type="submit" disabled={saving} className={primaryButton}>{saving ? 'Saving...' : 'Save'}</button>
           </form>
@@ -440,7 +440,7 @@ export function RolePermissionsPage() {
       )}
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
-      {!canUpdate && !error && <p className="mb-3 rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs text-gray-500">You can view these permissions. Updating them needs the role change permission.</p>}
+      {!canUpdate && !error && <p className="mb-3 rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs text-gray-500">View only</p>}
       <div className="grid min-h-0 flex-1 gap-2 lg:grid-cols-[240px_1fr]">
         <aside className="overflow-auto rounded-2xl border border-gray-200 bg-white p-2">
           <ModuleButton label="All modules" count={rows.length} granted={selected.length} active={moduleName === 'All modules'} onClick={() => setModuleName('All modules')} />
@@ -507,7 +507,7 @@ export function RolePermissionsPage() {
               </section>
             )
           })}
-          {rows.length > 0 && active.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No permissions match this search.</p>}
+          {rows.length > 0 && active.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No matching permissions</p>}
         </div>
       </div>
     </section>

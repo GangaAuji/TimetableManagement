@@ -319,7 +319,7 @@ export function UsersPage() {
               <option value="Student">Student</option>
             </select>
           </div>
-          <p className="text-[10px] text-gray-500">The invitation link expires in 7 days.</p>
+          <p className="text-[10px] text-gray-500">Expires in seven days</p>
           <div className="flex gap-2">
             <button type="submit" className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-bold text-white">Send invitation</button>
             <button type="button" onClick={() => setInviteOpen(false)} className="rounded-xl border px-4 py-2 text-xs font-bold">Cancel</button>

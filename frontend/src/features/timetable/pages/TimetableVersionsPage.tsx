@@ -213,7 +213,6 @@ export function TimetableVersionsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [versions, setVersions] = useState<Version[]>([])
   const [canPublish, setCanPublish] = useState(false)
-  const [keepDrafts, setKeepDrafts] = useState(10)
   const [selected, setSelected] = useState<number | null>(null)
   const [compareWith, setCompareWith] = useState<string>('live')
   const [diff, setDiff] = useState<Diff | null>(null)
@@ -231,7 +230,6 @@ export function TimetableVersionsPage() {
     const rows = (data.versions || []).slice(0, 100).map(readVersion).filter((item) => item.id > 0)
     setVersions(rows)
     setCanPublish(data.can_publish === true)
-    setKeepDrafts(Math.max(1, safeCount(data.keep_drafts) || 10))
     return rows
   }, [])
 
@@ -368,10 +366,7 @@ export function TimetableVersionsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-gray-800">Timetable versions</h2>
-            <p className="text-xs text-gray-500">
-              Every generation run is saved as a draft. Compare it with what students and teachers see today, then publish it; the previous
-              version is kept so you can roll back. The newest {keepDrafts} drafts are kept per institution.
-            </p>
+            <p className="text-xs text-gray-500">Saved generation drafts</p>
           </div>
           <Link to="/admin/timetable/generate" className={secondaryButton}><i className="fas fa-cogs mr-1" /> Generate a new draft</Link>
         </div>
@@ -383,7 +378,7 @@ export function TimetableVersionsPage() {
         <aside className="min-h-0 overflow-auto rounded-2xl border border-gray-200">
           {loading && <p className="p-6 text-center text-xs text-gray-500">Loading versions…</p>}
           {!loading && versions.length === 0 && (
-            <p className="p-6 text-center text-xs text-gray-500">No versions yet. Generate a timetable to create the first draft.</p>
+            <p className="p-6 text-center text-xs text-gray-500">No drafts saved yet</p>
           )}
           <ul className="divide-y divide-gray-100">
             {versions.map((version) => (

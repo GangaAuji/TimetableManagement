@@ -178,17 +178,13 @@ export function NotificationSettingsPage() {
     }
   }
 
-  const deliveryLabel = status.delivery === 'tenant' ? `this institution's SMTP account (${status.smtp_host})`
-    : status.delivery === 'server' ? `the server's SMTP account (${status.smtp_host})`
-      : 'nowhere yet: no SMTP account is configured, so messages wait in the queue'
-
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Notifications</h2>
-        <p className="text-xs text-gray-500">Email alerts for defaulters, cancellations, substitutes, unmarked lectures and shift requests. Mail goes through {deliveryLabel}.</p>
+        <p className="text-xs text-gray-500">Email alerts for events</p>
         <p className="mt-1 text-[11px] font-medium text-gray-500">Queue: {status.queued} waiting, {status.failed} failed, {status.sent} sent.</p>
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view these settings. Changing them needs the settings permission.</p>}
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <form id="notification-form" className="min-h-0 flex-1 space-y-4 overflow-auto p-2" onSubmit={(event) => void save(event)}>
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
@@ -248,7 +244,7 @@ export function NotificationSettingsPage() {
               </label>
               <button type="button" disabled={saving || !testTo.trim()} onClick={() => void sendTest()} className={secondaryButton}>Queue test</button>
             </div>
-            <p className="mt-2 text-[11px] text-gray-500">Save the account first; the test uses the saved settings.</p>
+            <p className="mt-2 text-[11px] text-gray-500">Save before testing</p>
           </section>
         )}
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">

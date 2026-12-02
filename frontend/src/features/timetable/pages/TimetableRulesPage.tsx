@@ -174,12 +174,9 @@ export function TimetableRulesPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-gray-800">Timetable rules</h2>
-            <p className="text-xs text-gray-500">
-              Each rule is a cost per violation, 0 to {maxWeight}. Zero switches a rule off. The generator keeps every hard constraint
-              (no double booking, availability, room capacity) and then finds the timetable with the lowest total cost.
-            </p>
-            {!stored && !loading && <p className="mt-1 text-xs text-gray-500">Nothing saved yet: these are the defaults.</p>}
-            {!canChange && !loading && <p className="mt-1 text-xs text-gray-500">You can view the rules. Changing them needs the timetable generation permission.</p>}
+            <p className="text-xs text-gray-500">Costs for each rule</p>
+            {!stored && !loading && <p className="mt-1 text-xs text-gray-500">Using the defaults</p>}
+            {!canChange && !loading && <p className="mt-1 text-xs text-gray-500">View only</p>}
           </div>
           {canChange && (
             <div className="flex gap-2">

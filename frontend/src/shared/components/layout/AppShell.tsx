@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { InstitutionSwitcher } from './InstitutionSwitcher'
@@ -6,6 +7,7 @@ import { Sidebar } from './Sidebar'
 import type { Branding, SessionInfo } from '../../api/endpoints'
 import { useThemeMode } from '../ThemeModeButton'
 import { pagePad } from '../../layout/page-frame'
+import { navigationCrumbs } from '../../../features/navigation/admin-navigation'
 import { applyBrandingHead, applyBrandingTheme } from '../../theme'
 
 type AppShellProps = {
@@ -17,6 +19,9 @@ type AppShellProps = {
 
 export function AppShell({ branding, session, header, children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const crumbs = navigationCrumbs(pathname, session.role, session.capabilities)
+  const extra = typeof header === 'string' || header == null ? null : header
   const mode = useThemeMode()
   applyBrandingTheme(branding, mode)
   applyBrandingHead(branding)
@@ -41,7 +46,7 @@ export function AppShell({ branding, session, header, children }: AppShellProps)
         onNavigate={() => setMenuOpen(false)}
       />
       <div className="flex h-screen min-h-0 flex-col overflow-hidden md:ml-64">
-        <Header title={header} onMenuToggle={() => setMenuOpen(true)} tools={<InstitutionSwitcher session={session} />} />
+        <Header crumbs={crumbs} extra={extra} onMenuToggle={() => setMenuOpen(true)} tools={<InstitutionSwitcher session={session} />} />
         {session.license_problem ? (
           <p role="status" className="shrink-0 border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-950">{session.license_problem}</p>
         ) : null}

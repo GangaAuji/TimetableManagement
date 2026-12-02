@@ -5,6 +5,7 @@ import { apiRequest } from '../../../shared/api/client'
 import { todayInput } from '../../../shared/dates'
 import { FailureNotice, SuccessNotice, WarningNotice } from '../../../shared/components/success-notice'
 import { messageFrom, postJson } from '../../../shared/components/data-list'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 import { DataTableHead, TableToolbar, useDataTable, type TableColumnSpec } from '../../../shared/components/table-page'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
 import { sendJson } from '../../academics/api'
@@ -544,14 +545,14 @@ export function TimetablePage() {
             <>
               <SelectField label="Teacher" value={person} placeholder="Select teacher" items={faculty} onChange={setPerson} />
               <button type="button" disabled={!person} onClick={() => setAppliedFocus({ mode: 'faculty', id: person })} className="w-full rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Apply</button>
-              <p className="text-xs text-gray-500">Every class this teacher meets in one week. Drag a session to move it; the check uses the same rules as adding a slot.</p>
+              <p className="text-xs text-gray-500">This teacher's week</p>
             </>
           )}
           {mode === 'room' && (
             <>
               <SelectField label="Room" value={room} placeholder="Select room" items={rooms} onChange={setRoom} />
               <button type="button" disabled={!room} onClick={() => setAppliedFocus({ mode: 'room', id: room })} className="w-full rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">Apply</button>
-              <p className="text-xs text-gray-500">Everything timetabled in this room, across classes.</p>
+              <p className="text-xs text-gray-500">This room's week</p>
             </>
           )}
         </div>
@@ -629,7 +630,7 @@ export function TimetablePage() {
                   <tr>
                     <td colSpan={4} className="px-6 py-16 text-center">
                       <h4 className="font-medium text-gray-800">No sessions scheduled yet</h4>
-                      <p className="mt-1 text-sm text-gray-500">Generate a timetable for this class, then come back to this view.</p>
+                      <p className="mt-1 text-sm text-gray-500">Generate one, then return</p>
                     </td>
                   </tr>
                 )}
@@ -756,7 +757,7 @@ export function TimetablePage() {
               <span className={labelClass}>Ends</span>
               <input required type="time" value={slot.end_time} onChange={(event) => setSlot({ ...slot, end_time: event.target.value })} className={fieldClass} />
             </label>
-            <p className="col-span-2 text-xs text-gray-500">A batch slot only clashes with the same batch or a whole-division slot, so two batches can run practicals at the same time with different teachers and labs.</p>
+            <p className="col-span-2 text-xs text-gray-500">Same batch can overlap</p>
             <button type="submit" disabled={saving || !slot.subject_id} className="col-span-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Add slot'}</button>
           </form>
         </Modal>
@@ -783,7 +784,7 @@ export function TimetablePage() {
               {pendingMove.check.delta !== null && (pendingMove.check.delta ?? 0) <= 0 && 'No hard rule is broken and no soft rule gets worse.'}
               {pendingMove.check.delta !== null && (pendingMove.check.delta ?? 0) > 0 && (
                 <>
-                  <p>No hard rule is broken, but this costs {pendingMove.check.delta} soft-rule point{pendingMove.check.delta === 1 ? '' : 's'}:</p>
+                  <p>Costs {pendingMove.check.delta} soft points:</p>
                   <ul className="mt-1 list-disc pl-5">
                     {pendingMove.check.violations.map((item, index) => <li key={`${item.title}-${index}`}>{item.title}{item.faculty ? ` (${item.faculty})` : ''}{item.detail ? `: ${item.detail}` : ''}</li>)}
                   </ul>
@@ -791,7 +792,7 @@ export function TimetablePage() {
               )}
             </div>
           )}
-          <p className="mt-3 text-xs text-gray-500">The session is re-created at the new time. If attendance was already marked on it, the old slot is retired and the marks are kept. You can undo the move from the toolbar.</p>
+          <p className="mt-3 text-xs text-gray-500">Marks stay after moving</p>
           <div className="mt-4 flex gap-2">
             <button type="button" disabled={saving || pendingMove.checking || !pendingMove.check?.ok} className="rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50" onClick={() => void confirmMove()}>
               {saving ? 'Moving…' : 'Move session'}
@@ -956,11 +957,7 @@ export function GeneratePage() {
                 ))}
               </div>
             </div>
-            <p className="text-xs text-gray-500">
-              {solver === 'joint'
-                ? 'The request returns immediately. All selected classes are solved together, so shared faculty, electives and lab batches are placed in one pass; the quality score ranks the result.'
-                : 'The request returns immediately. Classes then run one after another, so faculty and rooms are not double-booked.'}
-            </p>
+            <p className="text-xs text-gray-500">{solver === 'joint' ? 'Classes solved together' : 'Classes solved in order'}</p>
             {scope !== 'all' && <SelectField label="Course" value={courseId} placeholder="Select course" items={courses} onChange={(value) => { setCourseId(value); setClassId(''); setDivisionId('') }} />}
             {scope === 'one' && (
               <div className="grid grid-cols-2 gap-3">
@@ -1087,16 +1084,16 @@ export function GeneratePage() {
                 </div>
               )}
               <div className="grid grid-cols-3 gap-3">
-                <Stat value={result.assigned_count} label="Allocated" valueClass="text-emerald-600" borderClass="border-emerald-100" />
-                <Stat value={result.unassigned_count} label="Conflicts" valueClass="text-red-500" borderClass="border-red-100" />
-                <Stat value={result.proxy_suggestions.length} label="Proxies" valueClass="text-blue-500" borderClass="border-blue-100" />
+                <Stat value={result.assigned_count} label="Allocated" tone={statTones.green} />
+                <Stat value={result.unassigned_count} label="Conflicts" tone={statTones.rose} />
+                <Stat value={result.proxy_suggestions.length} label="Proxies" tone={statTones.sky} />
               </div>
               {typeof result.quality_score === 'number' && result.score_breakdown && (
                 <div className="mt-5 rounded-xl border border-emerald-100 bg-white p-4">
                   <div className="mb-3 flex items-center justify-between">
                     <div>
                       <h4 className="text-sm font-bold text-gray-800">Quality score</h4>
-                      <p className="text-xs text-gray-500">Clash risk, fatigue, room pressure, and load balance.</p>
+                      <p className="text-xs text-gray-500">Quality of this result</p>
                     </div>
                     <p className="text-right"><span className="text-3xl font-extrabold text-emerald-600">{result.quality_score}</span><span className="text-sm text-gray-500"> / 100</span></p>
                   </div>
@@ -1126,7 +1123,7 @@ export function GeneratePage() {
                         <h5 className="text-[10px] font-bold tracking-wide text-gray-600 uppercase">Why these slots</h5>
                         <span className="text-[10px] font-semibold text-gray-500">Rule cost {result.rule_cost}</span>
                       </div>
-                      <p className="mb-2 text-[11px] text-gray-500">Soft rules the solver could not satisfy, highest cost first. Adjust weights under Timetable → Rules or ask the teacher about their preference windows.</p>
+                      <p className="mb-2 text-[11px] text-gray-500">Unmet soft rules</p>
                       <ul className="max-h-48 space-y-1 overflow-auto">
                         {result.violations.map((item, index) => (
                           <li key={`${item.rule}-${item.day}-${item.start_time}-${index}`} className="flex items-start gap-2 text-xs text-gray-700">
@@ -1228,11 +1225,6 @@ export function GeneratePage() {
   )
 }
 
-function Stat({ value, label, valueClass, borderClass }: { value: number; label: string; valueClass: string; borderClass: string }) {
-  return (
-    <div className={`rounded-lg border bg-white p-3 text-center shadow-sm ${borderClass}`}>
-      <span className={`block text-2xl font-bold ${valueClass}`}>{value}</span>
-      <span className="text-[10px] font-medium tracking-wide text-gray-500 uppercase">{label}</span>
-    </div>
-  )
+function Stat({ value, label, tone }: { value: number; label: string; tone: string }) {
+  return <StatCard label={label} value={value} tone={tone} />
 }

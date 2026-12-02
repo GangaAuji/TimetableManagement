@@ -155,7 +155,7 @@ export function DepartmentsPage() {
           <div className="flex w-full items-center justify-between gap-4 xl:w-auto">
             <div>
               <h2 className="text-lg font-bold text-gray-800">Departments</h2>
-              <p className="text-xs text-gray-500">Academic units configuration</p>
+              <p className="text-xs text-gray-500">College academic units</p>
             </div>
             {permissions.add ? (
               <button type="button" className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white shadow hover:bg-indigo-700 xl:hidden" onClick={() => setEditor({ id: null, draft: emptyDraft(institutionId) })}>
@@ -221,7 +221,7 @@ export function DepartmentsPage() {
                     <td className="hidden px-4 py-2 text-xs text-gray-600 lg:table-cell">{department.institution_name || '—'}</td>
                   ) : null}
                   <td className="px-4 py-2 text-right whitespace-nowrap">
-                    <div className="flex justify-end gap-2 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">
+                    <div className="flex justify-end gap-2">
                       {permissions.invite ? (
                         <button type="button" title="Invite Teacher" className="rounded p-1.5 text-emerald-600 hover:bg-emerald-50 hover:text-emerald-800" onClick={() => void openInvite(department)}>
                           <i className="fas fa-paper-plane" />
@@ -269,7 +269,7 @@ export function DepartmentsPage() {
                       <option value="">-- Choose an institution --</option>
                       {institutions.map((item) => <option key={item.id} value={item.id}>{item.name}{item.short_name ? ` (${institutionLabel(item)})` : ''}</option>)}
                     </select>
-                    <p className="mt-1 text-[10px] text-gray-500">Courses, subjects, faculty and students of this department belong to that institution.</p>
+                    <p className="mt-1 text-[10px] text-gray-500">Belongs to that institution</p>
                   </label>
                 ) : null}
                 <label className="col-span-2 block text-xs font-semibold text-gray-700 sm:col-span-1">

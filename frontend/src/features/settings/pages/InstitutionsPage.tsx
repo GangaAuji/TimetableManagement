@@ -59,7 +59,6 @@ function readInstitutions(rows: Record<string, unknown>[] | undefined): Institut
  */
 export function InstitutionsPage() {
   const setPageHeader = useSetPageHeader()
-  const [organization, setOrganization] = useState<Organization>({ id: 0, name: '', short_name: '' })
   const [institutions, setInstitutions] = useState<Institution[]>([])
   const [canChange, setCanChange] = useState(false)
   const [form, setForm] = useState<Form>(emptyForm)
@@ -70,7 +69,6 @@ export function InstitutionsPage() {
 
   function apply(data: Payload) {
     const org = readOrganization(data.organization)
-    setOrganization(org)
     setOrgForm({ name: org.name, short_name: org.short_name })
     setInstitutions(readInstitutions(data.institutions))
     setCanChange(data.permissions?.change === true)
@@ -146,16 +144,13 @@ export function InstitutionsPage() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       <section className="shrink-0 border-b border-gray-100 px-5 py-4">
         <h2 className="text-sm font-bold text-gray-800">Institutions</h2>
-        <p className="text-xs text-gray-500">
-          The colleges, schools or campuses that make up {organization.name || 'this organization'}. Each department and room
-          belongs to one institution; rooms and faculty can be shared with the others from their own forms.
-        </p>
+        <p className="text-xs text-gray-500">Colleges and campuses</p>
         {single && (
           <p className="mt-1 text-[11px] font-medium text-gray-500">
-            With one institution nothing changes: every list shows everything. Add a second institution to turn on scoping and the switcher.
+            One campus shows all
           </p>
         )}
-        {!canChange && <p className="mt-2 text-xs text-gray-500">You can view these settings. Changing them needs the settings permission.</p>}
+        {!canChange && <p className="mt-2 text-xs text-gray-500">View only</p>}
       </section>
       <div className="min-h-0 flex-1 space-y-4 overflow-auto p-2">
         {error && <FailureNotice message={error} />}
@@ -216,7 +211,7 @@ export function InstitutionsPage() {
                   </tr>
                 ))}
                 {institutions.length === 0 && (
-                  <tr><td className="px-2 py-3 text-gray-500" colSpan={9}>No institutions yet. Run the database upgrade to create the first one.</td></tr>
+                  <tr><td className="px-2 py-3 text-gray-500" colSpan={9}>No institutions yet</td></tr>
                 )}
               </tbody>
             </table>
@@ -248,7 +243,7 @@ export function InstitutionsPage() {
                 Active
               </label>
             </div>
-            <p className="mt-2 text-[11px] text-gray-500">Institutions are deactivated rather than deleted so their departments and rooms keep their history.</p>
+            <p className="mt-2 text-[11px] text-gray-500">Deactivated, not deleted</p>
             <div className="mt-3 flex justify-end gap-2">
               {form.id && <button type="button" className={secondaryButton} onClick={() => setForm(emptyForm)} disabled={busy}>Cancel</button>}
               <button type="submit" className={primaryButton} disabled={busy}>{form.id ? 'Save' : 'Add'}</button>

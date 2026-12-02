@@ -210,7 +210,7 @@ export function AssessmentPage() {
 
   const input = fieldClass()
   return (
-    <Screen title="Internal assessment" subtitle={enabled ? 'Components, outcomes and attainment. Students see marks only after a component is locked.' : 'Turn on Internal assessment under Settings → Capabilities.'}>
+    <Screen title="Internal assessment" subtitle={enabled ? 'Marks and outcomes' : 'Feature is switched off'}>
       <Banners error={error} notice={notice} />
       {!enabled || loading ? null : (
         <div className="space-y-4">

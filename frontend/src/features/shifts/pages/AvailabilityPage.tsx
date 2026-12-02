@@ -262,7 +262,7 @@ export function AvailabilityPage() {
         <div className="flex flex-col items-start justify-between gap-3 xl:flex-row xl:items-center">
           <div>
             <h2 className="text-lg font-bold text-gray-800">Faculty Availability</h2>
-            <p className="text-xs text-gray-500">Configure weekly work schedules for faculty members</p>
+            <p className="text-xs text-gray-500">Weekly faculty schedules</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select value={department} onChange={(event) => setDepartment(event.target.value)} className="rounded-md border border-gray-300 px-3 py-2 text-sm" aria-label="Department">

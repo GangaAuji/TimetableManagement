@@ -204,10 +204,8 @@ export function PortalProfilePage() {
           <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-lg">
             <h3 className="mb-2 text-[10px] font-bold tracking-wider text-gray-400 uppercase">Face recognition</h3>
             <p className="text-xs text-gray-600">
-              {consent.given
-                ? `You agreed on ${consent.given_at || 'record'} (notice ${consent.notice_version}) that the college stores a face template and uses it to mark your attendance.`
-                : 'You have not agreed to face recognition for attendance. Without it, devices cannot mark you present automatically.'}
-              {consent.has_template ? ' A face template is on file.' : ' No face template is on file.'}
+              {consent.given ? 'Face template is stored' : 'Face recognition is off'}
+              {consent.has_template ? '. Template is on file.' : ''}
             </p>
             <button
               type="button"

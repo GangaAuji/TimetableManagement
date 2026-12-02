@@ -12,7 +12,7 @@ export function copyrightLine(branding: Branding) {
 export function Footer({ branding }: { branding: Branding }) {
   return (
     <footer className="mt-auto border-t border-gray-200 bg-white/95 backdrop-blur-sm">
-      <div className="px-2 py-3">
+      <div className="px-4 py-3">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-accent">

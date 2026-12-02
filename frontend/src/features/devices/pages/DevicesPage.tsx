@@ -120,7 +120,7 @@ export function DevicesPage() {
   return (
     <section className="flex flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-500">Register a device, then copy its key. The key is shown once.</p>
+        <p className="text-sm text-gray-500">Register a device key</p>
         <button type="button" className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => setOpen(true)}>Register device</button>
       </div>
       <FailureNotice message={error} />

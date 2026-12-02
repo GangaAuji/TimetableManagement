@@ -43,7 +43,7 @@ export function PasswordExpiredScreen({ branding, onSuccess }: { branding: Brand
       <form className="w-full max-w-md space-y-3 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" onSubmit={(event) => void save(event)}>
         <p className="text-xs font-bold tracking-wide text-gray-500 uppercase">{branding.institution_short_name}</p>
         <h1 className="text-lg font-bold text-gray-900">Change your password</h1>
-        <p className="text-sm text-gray-600">This password has reached the age set in the security policy. Choose a new one to continue.</p>
+        <p className="text-sm text-gray-600">Choose a new password</p>
         <FailureNotice message={error} />
         <label className="block text-xs font-semibold text-gray-700">Current password
           <input type="password" autoComplete="current-password" value={currentPassword} maxLength={128} onChange={(event) => setCurrentPassword(event.target.value)} className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2" />

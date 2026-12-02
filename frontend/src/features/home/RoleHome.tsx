@@ -16,7 +16,7 @@ export function RoleHome() {
     return (
       <section className="mx-auto max-w-lg rounded-2xl border border-gray-200 bg-white px-6 py-10 text-center shadow-sm">
         <h2 className="text-base font-bold text-gray-800">Welcome</h2>
-        <p className="mt-2 text-sm text-gray-500">Open a page from the menu. Each item is limited to the permissions on this account.</p>
+        <p className="mt-2 text-sm text-gray-500">Choose a menu page</p>
       </section>
     )
   }

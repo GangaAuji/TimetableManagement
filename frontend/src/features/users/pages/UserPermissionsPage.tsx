@@ -244,7 +244,7 @@ export function UserPermissionsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-gray-800">Permission groups</h3>
-            <p className="text-[10px] text-gray-400">Groups stay with this user until you remove them.</p>
+            <p className="text-[10px] text-gray-400">Kept until you remove</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select value={groupId} onChange={(event) => setGroupId(event.target.value)} className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs" aria-label="Permission group">
@@ -348,7 +348,7 @@ export function UserPermissionsPage() {
               </section>
             )
           })}
-          {catalog.length > 0 && active.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No permissions match this search.</p>}
+          {catalog.length > 0 && active.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No matching permissions</p>}
         </div>
       </div>
     </section>

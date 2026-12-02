@@ -56,7 +56,7 @@ export function SharingFields({ institutions, ownerId, sharing, sharedWith, disa
               {institutionLabel(item)}
             </label>
           ))}
-          {targets.length === 0 && <p className="text-xs text-gray-500">No other institution to list this {noun} to.</p>}
+          {targets.length === 0 && <p className="text-xs text-gray-500">No other institution</p>}
         </div>
       )}
       <p className="mt-2 text-[11px] text-gray-500">

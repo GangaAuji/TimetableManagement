@@ -77,7 +77,7 @@ export function YearsPage() {
   }
 
   return (
-    <Screen title="Academic Years" subtitle="Named periods used by semesters and batches" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
+    <Screen title="Academic Years" subtitle="Years for semesters" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: empty })} /> : null}>
       <Banners error={error} notice={notice} />
       <Table headers={['Year', 'Dates', 'Current', 'Actions']} count={rows.length} loading={loading} empty="No academic years found.">
         {rows.map((year) => (

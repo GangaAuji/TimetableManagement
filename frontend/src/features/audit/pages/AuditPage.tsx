@@ -4,6 +4,7 @@ import { useSetPageHeader } from '../../../app/page-header'
 import { apiRequest } from '../../../shared/api/client'
 import { messageFrom } from '../../../shared/components/data-list'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 
 type LogRow = {
   id: string
@@ -15,33 +16,8 @@ type LogRow = {
   ip_address: string
   created_at: string
 }
-function Sparkline({ values, color }: { values: number[]; color: string }) {
-  const points = values.length > 0 ? values : [0]
-  const width = 128
-  const height = 36
-  const max = Math.max(...points, 1)
-  const step = points.length > 1 ? width / (points.length - 1) : 0
-  const line = points.map((value, index) => `${index * step},${height - 4 - (value / max) * (height - 8)}`).join(' ')
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="mt-1 h-9 w-full" role="img" aria-label="Trend for the last 24 hours">
-      <polyline fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" points={line} />
-    </svg>
-  )
-}
-
-function StatLink({ href, icon, iconClass, label, value, spark, color }: { href: string; icon: string; iconClass: string; label: string; value: number; spark: number[]; color: string }) {
-  return (
-    <a href={href} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-semibold text-gray-500">{label}</p>
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${iconClass}`}>
-          <i className={`fas ${icon} text-sm`} />
-        </span>
-      </div>
-      <p className="mt-2 text-3xl font-bold text-gray-900">{value}</p>
-      <Sparkline values={spark} color={color} />
-    </a>
-  )
+function StatLink({ href, icon, label, value, tone }: { href: string; icon: string; label: string; value: number; tone: string }) {
+  return <StatCard to={href} icon={icon} label={label} value={value} tone={tone} />
 }
 
 function WeekChart({ days }: { days: { label: string; total: number }[] }) {
@@ -128,17 +104,15 @@ export function AuditPage() {
     }).catch((reason: unknown) => setError(messageFrom(reason)))
   }, [])
 
-  const sessionSpark = Array.from({ length: 24 }, () => stats.sessions)
-
   return (
     <section className="flex flex-col gap-2">
       <FailureNotice message={error} />
       <div className="grid gap-2 xl:grid-cols-[minmax(0,1fr)_240px]">
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-          <StatLink href="/admin/audit/logs" icon="fa-bolt" iconClass="bg-indigo-50 text-indigo-600" label="Last 24 hours" value={stats.activities} spark={series.activities} color="#6366f1" />
-          <StatLink href="/admin/audit/logs" icon="fa-user-check" iconClass="bg-violet-50 text-violet-600" label="Active people" value={stats.active_users} spark={series.people} color="#8b5cf6" />
-          <StatLink href="/admin/audit/failed-logins" icon="fa-triangle-exclamation" iconClass="bg-amber-50 text-amber-600" label="Failed logins" value={stats.failed} spark={series.failed} color="#d97706" />
-          <StatLink href="/admin/audit/sessions" icon="fa-desktop" iconClass="bg-blue-50 text-blue-600" label="Open sessions" value={stats.sessions} spark={sessionSpark} color="#2563eb" />
+          <StatLink href="/admin/audit/logs" icon="fa-bolt" label="Last 24 hours" value={stats.activities} tone={statTones.accent} />
+          <StatLink href="/admin/audit/logs" icon="fa-user-check" label="Active people" value={stats.active_users} tone={statTones.sky} />
+          <StatLink href="/admin/audit/failed-logins" icon="fa-exclamation-triangle" label="Failed logins" value={stats.failed} tone={statTones.amber} />
+          <StatLink href="/admin/audit/sessions" icon="fa-desktop" label="Open sessions" value={stats.sessions} tone={statTones.teal} />
         </div>
         <WeekChart days={series.days} />
       </div>

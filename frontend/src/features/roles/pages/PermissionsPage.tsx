@@ -106,7 +106,7 @@ export function PermissionsPage() {
       <header className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4">
         <div>
           <h2 className="text-sm font-bold text-gray-800">Permission catalog</h2>
-          <p className="text-xs text-gray-500">{rows.length} permissions in {modules.length} modules. Pick a module to see what it controls.</p>
+          <p className="text-xs text-gray-500">Permissions by module</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link to="/admin/roles" className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700">Roles</Link>
@@ -178,7 +178,7 @@ export function PermissionsPage() {
               </table>
             </section>
           ))}
-          {rows.length > 0 && shown.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No permissions match this search.</p>}
+          {rows.length > 0 && shown.length === 0 && <p className="py-10 text-center text-xs text-gray-400">No matching permissions</p>}
         </div>
       </div>
     </section>

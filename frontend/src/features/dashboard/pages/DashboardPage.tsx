@@ -8,6 +8,7 @@ import { ApiError } from '../../../shared/api/client'
 import { getDashboardSummary, type DashboardSummary, type TodayClass } from '../../../shared/api/endpoints'
 import { DataTableHead, TablePager, TableToolbar, useDataTable, type TableColumnSpec } from '../../../shared/components/table-page'
 import { pageGrid, pageStack } from '../../../shared/layout/page-frame'
+import { StatCard } from '../../../shared/components/stat-card'
 
 const weekDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -18,23 +19,14 @@ function typeBadge(sessionType: string) {
 }
 
 export function DashboardHeader({ canGenerate }: { canGenerate: boolean }) {
+  if (!canGenerate) return null
   return (
-    <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <div className="min-w-0">
-        <h2 className="truncate text-lg font-bold tracking-tight text-gray-900 sm:text-xl">Dashboard Overview</h2>
-        <p className="hidden truncate text-sm font-normal text-gray-500 sm:block">Welcome back, here's what's happening today.</p>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {canGenerate ? (
-          <a
-            href="/admin/timetable/generate"
-            className="flex items-center rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-md transition-all hover:bg-indigo-700 sm:text-sm"
-          >
-            <i className="fas fa-magic mr-2" /> Generate
-          </a>
-        ) : null}
-      </div>
-    </div>
+    <a
+      href="/admin/timetable/generate"
+      className="btn-primary flex shrink-0 items-center rounded-xl px-3 py-1.5 text-xs font-medium sm:text-sm"
+    >
+      <i className="fas fa-magic mr-2" /> Generate
+    </a>
   )
 }
 
@@ -48,14 +40,14 @@ export function DashboardRoute() {
   useEffect(() => {
     void getDashboardSummary()
       .then(setSummary)
-      .catch((reason: unknown) => setError(reason instanceof ApiError ? reason.message : 'The dashboard could not be loaded.'))
+      .catch((reason: unknown) => setError(reason instanceof ApiError ? reason.message : 'Dashboard did not load'))
   }, [])
 
   useEffect(() => {
-    setPageHeader(summary ? <DashboardHeader canGenerate={canGenerate} /> : 'Dashboard')
+    setPageHeader(summary && canGenerate ? <DashboardHeader canGenerate={canGenerate} /> : null)
   }, [canGenerate, setPageHeader, summary])
 
-  if (error) return (<><FailureNotice message={error} /><p className="text-sm text-gray-500">The dashboard could not be loaded.</p></>)
+  if (error) return (<><FailureNotice message={error} /><p className="text-sm text-gray-500">Dashboard did not load</p></>)
   if (!summary) return <p className="text-sm text-gray-500">Loading dashboard…</p>
   return <DashboardPage summary={summary} />
 }
@@ -84,22 +76,22 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
     <div className={pageStack}>
       <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Directory</h3>
       <div className={`${pageGrid} sm:grid-cols-2 lg:grid-cols-4`}>
-        <StatCard to="/admin/faculty" label="Faculty" value={summary.total_faculty} note="Active members" />
-        <StatCard to="/admin/courses" label="Courses" value={summary.total_courses} note={`${summary.total_departments} departments`} />
-        <StatCard to="/admin/rooms" label="Rooms" value={summary.total_rooms} note={`${summary.classroom_count} classrooms · ${summary.laboratory_count} labs`} />
-        <StatCard to="/admin/students" label="Students" value={summary.total_students} note={`${summary.total_batches} batches`} />
+        <StatCard to="/admin/faculty" label="Faculty" value={summary.total_faculty} note="Active members" icon="fa-chalkboard-teacher" tone="var(--color-accent)" />
+        <StatCard to="/admin/courses" label="Courses" value={summary.total_courses} note={`${summary.total_departments} departments`} icon="fa-book-open" tone="#0284c7" />
+        <StatCard to="/admin/rooms" label="Rooms" value={summary.total_rooms} note={`${summary.classroom_count} classrooms · ${summary.laboratory_count} labs`} icon="fa-door-open" tone="#d97706" />
+        <StatCard to="/admin/students" label="Students" value={summary.total_students} note={`${summary.total_batches} batches`} icon="fa-user-graduate" tone="var(--color-brand-accent)" />
       </div>
 
       <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Last 30 days</h3>
-      <div className={`${pageGrid} sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8`}>
-        <StatCard to="/admin/attendance" label="Attendance" value={percentText(attendance.percentage)} note={`${attendance.students} students · ${attendance.lectures} lectures`} />
-        <StatCard to="/admin/attendance" label="Present" value={attendance.present} note={`${attendance.countable} countable`} />
-        <StatCard to="/admin/attendance" label="Absent" value={attendance.absent} note={`${attendance.late} late · ${attendance.excused} excused`} />
-        <StatCard to="/admin/attendance" label={`Below ${attendance.threshold}%`} value={attendance.defaulters} note="Overall, held lectures" />
-        <StatCard to="/admin/attendance" label="Not marked" value={attendance.unmarked_lectures} note="Lectures still open" />
-        <StatCard to="/admin/shifts/requests" label="Shift requests" value={summary.pending_shifts} note="Waiting for review" />
-        <StatCard to="/admin/proxy" label="Proxy" value={summary.unassigned_proxy} note={`${summary.pending_proxy} pending approval`} />
-        <StatCard to="/admin/invitations" label="Invitations" value={summary.pending_invitations} note="Still open" />
+      <div className={`${pageGrid} sm:grid-cols-2 lg:grid-cols-4`}>
+        <StatCard to="/admin/attendance" label="Attendance" value={percentText(attendance.percentage)} note={`${attendance.students} students · ${attendance.lectures} lectures`} icon="fa-chart-pie" tone="var(--color-accent)" />
+        <StatCard to="/admin/attendance" label="Present" value={attendance.present} note={`${attendance.countable} countable`} icon="fa-user-check" tone="#059669" />
+        <StatCard to="/admin/attendance" label="Absent" value={attendance.absent} note={`${attendance.late} late · ${attendance.excused} excused`} icon="fa-user-times" tone="#e11d48" />
+        <StatCard to="/admin/attendance" label={`Below ${attendance.threshold}%`} value={attendance.defaulters} note="Overall, held lectures" icon="fa-exclamation-triangle" tone="#ea580c" />
+        <StatCard to="/admin/attendance" label="Not marked" value={attendance.unmarked_lectures} note="Lectures still open" icon="fa-clipboard-list" tone="#64748b" />
+        <StatCard to="/admin/shifts/requests" label="Shift requests" value={summary.pending_shifts} note="Waiting for review" icon="fa-exchange-alt" tone="#7c3aed" />
+        <StatCard to="/admin/proxy" label="Proxy" value={summary.unassigned_proxy} note={`${summary.pending_proxy} pending approval`} icon="fa-user-clock" tone="#0f766e" />
+        <StatCard to="/admin/invitations" label="Invitations" value={summary.pending_invitations} note="Still open" icon="fa-envelope" tone="#2563eb" />
       </div>
 
       <div className={`${pageGrid} items-start lg:grid-cols-3`}>
@@ -145,7 +137,7 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
                   </div>
                 ))}
               </div>
-            ) : <p className="mt-3 text-xs text-gray-500">No countable lectures in this period.</p>}
+            ) : <p className="mt-3 text-xs text-gray-500">No countable lectures</p>}
           </Panel>
         </div>
         <div className={pageStack}>
@@ -205,16 +197,6 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
 function percentText(value: number | null) {
   if (value === null || !Number.isFinite(value)) return '—'
   return `${Math.min(Math.max(value, 0), 100).toFixed(2)}%`
-}
-
-function StatCard({ to, label, value, note }: { to: string; label: string; value: number | string; note: string }) {
-  return (
-    <Link to={to} className="rounded-2xl border border-gray-200 bg-white p-4 hover:border-gray-300">
-      <p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">{label}</p>
-      <p className="mt-1 text-xl font-bold text-gray-800">{value}</p>
-      <p className="mt-1 text-xs text-gray-500">{note}</p>
-    </Link>
-  )
 }
 
 function Panel({ title, note, className = '', children }: { title: string; note?: string; className?: string; children: ReactNode }) {
@@ -312,7 +294,7 @@ function ScheduleTable({
         <div className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <h4 className="text-xl font-bold text-gray-900">Today's Schedule</h4>
-            <p className="text-sm text-gray-500">Comprehensive view of all classes for {day}</p>
+            <p className="text-sm text-gray-500">Classes for {day}</p>
           </div>
           <span className="rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">{total} Classes</span>
         </div>

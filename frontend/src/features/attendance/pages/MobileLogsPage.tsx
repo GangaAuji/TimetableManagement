@@ -124,7 +124,7 @@ export function MobileLogsPage() {
   return (
     <section className="flex flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-500">Marks sent from a device, and whether they were applied.</p>
+        <p className="text-sm text-gray-500">Device marks and status</p>
         {canReprocess ? <button type="button" className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => setConfirming(true)}>Reprocess</button> : null}
       </div>
       <div className="grid gap-2 sm:grid-cols-4">
@@ -135,7 +135,7 @@ export function MobileLogsPage() {
       </div>
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
-      {!available ? <p className="text-sm text-gray-500">Student sync logs are not available yet.</p> : null}
+      {!available ? <p className="text-sm text-gray-500">Logs are not ready</p> : null}
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
         <label className="text-sm text-gray-700">Date
           <input className={fieldClass} type="date" value={date} onChange={(event) => setDate(event.target.value)} />

@@ -41,7 +41,7 @@ export function ExamDutiesPage() {
   }, [enabled])
 
   return (
-    <Screen title="Exam duties" subtitle={enabled ? 'Rooms you are invigilating.' : 'Turn on Exam timetable under Settings → Capabilities.'}>
+    <Screen title="Exam duties" subtitle={enabled ? 'Your invigilation rooms' : 'Feature is switched off'}>
       <Banners error={error} notice="" />
       {!enabled || loading ? null : duties.length ? (
         <table className="w-full text-left text-xs">

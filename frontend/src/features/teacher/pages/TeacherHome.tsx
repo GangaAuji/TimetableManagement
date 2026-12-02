@@ -5,6 +5,7 @@ import { useSetPageHeader } from '../../../app/page-header'
 import { apiRequest } from '../../../shared/api/client'
 import type { SessionInfo } from '../../../shared/api/endpoints'
 import { displayValue, messageFrom, useSessionRole, type DataRow } from '../../../shared/components/data-list'
+import { statTones, StatCard } from '../../../shared/components/stat-card'
 
 const weekColumns = [
   { key: 'day', label: 'Day' },
@@ -96,17 +97,17 @@ export function StudentDashboard() {
       .catch((reason: unknown) => setError(messageFrom(reason)))
   }, [setPageHeader])
   const todayRows = rows.filter((row) => row.today)
-  const tone = percentage === null ? 'text-gray-500' : percentage >= threshold ? 'text-green-600' : percentage >= threshold - 10 ? 'text-yellow-600' : 'text-red-600'
+  const attendanceTone = percentage === null ? statTones.slate : percentage >= threshold ? statTones.green : percentage >= threshold - 10 ? statTones.amber : statTones.rose
   const percentageLabel = percentage === null ? '—' : `${percentage.toFixed(2)}%`
   return (
     <div className="flex flex-col gap-2">
       <Welcome name={session.username} detail={`You have ${todayRows.length} classes scheduled for today. Keep up the great work!`} badge="Semester Active" asideLabel="Class" asideValue={`${className || '-'} ${division}`.trim()} />
       <FailureNotice message={error} />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat icon="fa-book-open" iconClass="bg-blue-50 text-blue-600" chip="Today" value={String(todayRows.length)} label="Classes Today" />
-        <Stat icon="fa-calendar-alt" iconClass="bg-purple-50 text-purple-600" chip="Weekly" value={String(rows.length)} label="Total Classes" />
-        <Stat icon="fa-chart-pie" iconClass="bg-green-50 text-green-600" chip="Overall" value={percentageLabel} label="Attendance" valueClass={tone} />
-        <Stat icon="fa-clipboard-check" iconClass="bg-amber-50 text-amber-600" value={String(present)} label="Classes Attended" />
+        <StatCard icon="fa-book-open" note="Today" value={String(todayRows.length)} label="Classes today" tone={statTones.sky} />
+        <StatCard icon="fa-calendar-alt" note="Weekly" value={String(rows.length)} label="Total classes" tone={statTones.accent} />
+        <StatCard icon="fa-chart-pie" note="Overall" value={percentageLabel} label="Attendance" tone={attendanceTone} />
+        <StatCard icon="fa-clipboard-check" value={String(present)} label="Classes attended" tone={statTones.amber} />
       </div>
       <div className="grid items-start gap-2 xl:grid-cols-3">
         <section className="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-sm xl:col-span-2">
@@ -190,7 +191,7 @@ export function TeacherDashboard() {
       <section className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
         <p className="text-[11px] font-bold tracking-wide text-gray-400 uppercase">{todayName || todayLabel()}</p>
         <h2 className="text-lg font-bold text-gray-800">Hello, {facultyName || session.username}</h2>
-        <p className="text-sm text-gray-500">You have {todayCount} classes scheduled for today.</p>
+        <p className="text-sm text-gray-500">{todayCount} classes today</p>
       </section>
       <FailureNotice message={error} />
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -275,26 +276,8 @@ function Welcome({ name, detail, badge, asideLabel, asideValue }: { name: string
   )
 }
 
-function Stat({ icon, iconClass, chip, value, label, valueClass = 'text-gray-800' }: { icon: string; iconClass: string; chip?: string; value: string; label: string; valueClass?: string }) {
-  return (
-    <div className="rounded-[1.5rem] border border-gray-100 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-start justify-between">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg ${iconClass}`}><i className={`fas ${icon}`} /></div>
-        {chip ? <span className="rounded-lg bg-gray-50 px-2 py-1 text-xs font-bold text-gray-400">{chip}</span> : null}
-      </div>
-      <h3 className={`text-3xl font-bold ${valueClass}`}>{value}</h3>
-      <p className="mt-1 text-xs font-medium tracking-wide text-gray-500 uppercase">{label}</p>
-    </div>
-  )
-}
-
 function QuietStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-gray-200 bg-white px-3 py-2">
-      <p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">{label}</p>
-      <p className="text-lg font-bold text-gray-800">{value}</p>
-    </div>
-  )
+  return <StatCard label={label} value={value} />
 }
 
 function Shortcut({ href, label }: { href: string; label: string }) {

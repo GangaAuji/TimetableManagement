@@ -43,7 +43,7 @@ export function AssignmentsPage() {
 
   return (
     <section className="flex flex-1 flex-col gap-2">
-      <p className="text-sm text-gray-500">Subjects allocated to you, with their class and division.</p>
+      <p className="text-sm text-gray-500">Your allocated subjects</p>
       <FailureNotice message={error} />
       {rows.length === 0 && !error ? (
         <p className="rounded-2xl border border-gray-200 bg-white px-4 py-10 text-center text-sm text-gray-500">No subjects are assigned yet.</p>

@@ -263,11 +263,7 @@ export function BookingsPage() {
       <header className="flex shrink-0 flex-col gap-3 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-sm font-bold text-gray-800">Room bookings</h2>
-          <p className="text-xs text-gray-500">
-            A booking reserves a room for an event, exam, maintenance or an outside party. Approved bookings block the room for the generator and
-            manual slots; a booking that meets a timetabled class is refused with the free rooms of that type.
-            {requiresApproval ? ' Requests wait for the room\'s institution to approve them.' : ' Bookings are approved at once.'}
-          </p>
+          <p className="text-xs text-gray-500">Reserve rooms for events</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700">
@@ -368,7 +364,7 @@ export function BookingsPage() {
           <div className="px-5 py-16 text-center">
             <i className="fas fa-calendar-check text-3xl text-gray-300" />
             <h4 className="mt-3 font-bold text-gray-800">No bookings{status ? ` ${status}` : ''}</h4>
-            <p className="mt-1 text-sm text-gray-500">Book a room for an event, exam or maintenance and it is kept free on the timetable.</p>
+            <p className="mt-1 text-sm text-gray-500">Kept off the timetable</p>
           </div>
         ) : (
           <table className="w-full text-left text-sm">
@@ -432,7 +428,7 @@ export function BookingsPage() {
               <strong>{deciding.booking.title}</strong> in {deciding.booking.room_number}, {when(deciding.booking)} {deciding.booking.start_time}–{deciding.booking.end_time},
               asked by {deciding.booking.booked_by || 'unknown'}.
             </p>
-            {deciding.approve && <p className="mt-2 text-xs text-gray-500">The room is checked again against the timetable and other approved bookings before it is reserved.</p>}
+            {deciding.approve && <p className="mt-2 text-xs text-gray-500">Checked against the timetable</p>}
             <label className="mt-3 block text-xs font-semibold text-gray-600">Note to the requester (optional)
               <input value={deciding.note} maxLength={300} onChange={(event) => setDeciding({ ...deciding, note: event.target.value })} className={`${field} mt-1`} />
             </label>

@@ -5,6 +5,7 @@ import { ApiError, apiRequest } from '../api/client'
 import { getCsrfToken, type SessionInfo } from '../api/endpoints'
 import { pageFill } from '../layout/page-frame'
 import { safeCount, safeText } from '../security/sanitize'
+import { StatCard } from './stat-card'
 import { FailureNotice, SuccessNotice } from './success-notice'
 import { DataTableHead, TablePager, TableToolbar, useDataTable } from './table-page'
 
@@ -202,8 +203,8 @@ export function DirectoryFrame({
   )
 }
 
-export function Stat({ label, value }: { label: string; value: number }) {
-  return <div className="rounded-2xl border border-gray-200 bg-white p-4"><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">{label}</p><p className="mt-1 text-xl font-bold text-gray-800">{value}</p></div>
+export function Stat({ label, value }: { label: string; value: number | string }) {
+  return <StatCard label={label} value={value} />
 }
 
 export function DefinitionItem({ label, value }: { label: string; value: string }) {

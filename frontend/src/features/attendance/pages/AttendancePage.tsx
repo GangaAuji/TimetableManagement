@@ -107,7 +107,7 @@ function NotMarkedLectures({ canManage }: { canManage: boolean }) {
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-6 py-4">
         <div>
           <h2 className="text-lg font-bold text-gray-800">Lectures nobody marked</h2>
-          <p className="text-xs text-gray-500">Recorded by close-day. They are not counted until marked; cancel the ones that did not happen.</p>
+          <p className="text-xs text-gray-500">Lectures still unmarked</p>
         </div>
         {canManage ? (
           <label className="flex items-center gap-2 text-xs text-gray-600">
@@ -196,7 +196,7 @@ export function AttendancePage() {
         <Stat label="Late" value={summary.late} />
         <Stat label="Absent" value={summary.absent} />
         <Stat label="Excused" value={summary.excused} />
-        <div className="rounded-2xl border border-gray-200 bg-white p-4"><p className="text-[10px] font-bold tracking-wide text-gray-400 uppercase">Attendance</p><p className="mt-1 text-xl font-bold text-gray-800">{percentLabel(periodPercent)}</p></div>
+        <Stat label="Attendance" value={percentLabel(periodPercent)} />
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat label={`Below ${threshold}% (overall)`} value={summary.defaulters} />
@@ -291,7 +291,7 @@ export function AttendanceRecordsPage() {
 
   return (
     <section className="flex flex-1 flex-col gap-2">
-      <p className="text-sm text-gray-500">Marks saved by faculty for the selected day. Correct a status or remark here.</p>
+      <p className="text-sm text-gray-500">Marks for this day</p>
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
       <div className="grid gap-2 sm:grid-cols-4">

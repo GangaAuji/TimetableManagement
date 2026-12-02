@@ -110,7 +110,7 @@ export function BatchesPage() {
   }
 
   return (
-    <Screen title="Course Batches" subtitle="Student groups moving through a course" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? null } })} /> : null}>
+    <Screen title="Course Batches" subtitle="Groups in a course" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? null } })} /> : null}>
       <Banners error={error} notice={notice} />
       <Table headers={['Batch', 'Course', 'Years', 'Students', 'Actions']} count={rows.length} loading={loading} empty="No batches found.">
         {rows.map((row) => (

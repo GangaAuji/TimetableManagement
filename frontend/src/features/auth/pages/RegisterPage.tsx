@@ -232,9 +232,9 @@ export function RegisterPage() {
               <span className="text-lg font-bold tracking-wider">REGISTER</span>
             </div>
             <h2 className="mb-3 text-2xl leading-tight font-bold">Create your account</h2>
-            <p className="text-slate-300">Use the invitation from your college, choose a username, and capture a clear face photo.</p>
+            <p className="text-slate-300">Invitation, username, and photo</p>
           </div>
-          <p className="relative z-10 text-sm text-slate-400">The photo is used for attendance. Face the camera in good light.</p>
+          <p className="relative z-10 text-sm text-slate-400">Used for attendance</p>
         </div>
         <div className="flex flex-1 flex-col justify-center p-6 md:p-8">
           {loginLogo ? <img src={loginLogo} alt="" className="mb-4 h-9 w-auto max-w-[120px] object-contain md:hidden" /> : null}
@@ -250,7 +250,7 @@ export function RegisterPage() {
           {done && (
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Account ready</h1>
-              <p className="mt-2 text-sm text-gray-500">You can sign in with the username you just created.</p>
+              <p className="mt-2 text-sm text-gray-500">Sign in with it</p>
               <a href="/" className="mt-6 inline-flex rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white">Sign in</a>
             </div>
           )}

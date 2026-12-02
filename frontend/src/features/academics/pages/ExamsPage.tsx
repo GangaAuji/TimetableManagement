@@ -173,7 +173,7 @@ export function ExamsPage() {
   }
 
   return (
-    <Screen title="Exam timetable" subtitle={enabled ? 'Papers, rooms and invigilation. Students who share a paper cannot sit two at once.' : 'Turn on Exam timetable under Settings → Capabilities.'}>
+    <Screen title="Exam timetable" subtitle={enabled ? 'Papers and invigilation' : 'Feature is switched off'}>
       <Banners error={error} notice={notice} />
       {!enabled || loading ? null : (
         <div className="space-y-4 p-4">

@@ -136,7 +136,7 @@ export function SubjectsPage() {
   }
 
   return (
-    <Screen title="Subjects" subtitle="Curriculum items for each course" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? 0 } })} /> : null}>
+    <Screen title="Subjects" subtitle="Items in each course" action={permissions.add ? <AddButton onClick={() => setEditor({ id: null, draft: { ...empty, course_id: courses[0]?.id ?? 0 } })} /> : null}>
       <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search subjects..." className="w-full rounded border border-gray-300 px-3 py-2 text-sm md:w-72" />
       <Banners error={error} notice={notice} />
       <Table headers={['Subject', 'Course', 'Type', 'Faculty', 'Actions']} count={visible.length} loading={loading} empty="No subjects found.">

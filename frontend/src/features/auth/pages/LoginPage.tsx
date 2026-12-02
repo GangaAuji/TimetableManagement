@@ -159,7 +159,7 @@ export function LoginPage({ mode, branding, onSuccess }: LoginPageProps) {
             </h2>
             <p className={admin ? 'text-slate-300' : 'text-blue-200'}>
               {admin
-                ? 'Secure access for managing courses, faculty allocations, and system configurations.'
+                ? 'Secure admin sign-in'
                 : branding.welcome_message}
             </p>
           </div>
@@ -209,13 +209,13 @@ export function LoginPage({ mode, branding, onSuccess }: LoginPageProps) {
               <form onSubmit={(event) => void onCode(event)} className="space-y-4">
                 {step === 'enroll' && setupSecret ? (
                   <div className="rounded-lg bg-gray-50 p-3 text-xs text-gray-700">
-                    <p>In your authenticator app, choose “enter a setup key”. Time-based, 6 digits.</p>
+                    <p>Time-based, six digits</p>
                     <p className="mt-2">Account <span className="font-semibold text-gray-900">{setupAccount || username}</span></p>
                     <p className="mt-1 font-mono text-sm tracking-wide text-gray-900">{groupedSecret}</p>
                   </div>
                 ) : null}
                 {step === 'enroll' && !setupSecret ? (
-                  <p className="text-sm text-gray-600">The setup key is no longer available. Sign in with your password again.</p>
+                  <p className="text-sm text-gray-600">Setup key has expired</p>
                 ) : null}
                 <div>
                   <label htmlFor="otp-code" className="mb-1 block text-sm font-medium text-gray-700">

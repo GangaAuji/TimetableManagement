@@ -166,7 +166,7 @@ export function RoomsPage() {
           <div className="flex w-full items-center justify-between gap-4 xl:w-auto">
             <div>
               <h2 className="text-lg font-bold text-gray-800">Room Inventory</h2>
-              <p className="text-xs text-gray-500">Classrooms, Labs & Capacity</p>
+              <p className="text-xs text-gray-500">Classrooms and labs</p>
             </div>
             {permissions.add ? (
               <button type="button" className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white shadow hover:bg-blue-700 xl:hidden" onClick={() => setEditor({ id: null, draft: emptyDraft(institutionId) })}>
@@ -239,7 +239,7 @@ export function RoomsPage() {
                     </td>
                   ) : null}
                   <td className="px-4 py-2 text-right whitespace-nowrap">
-                    <div className="flex justify-end gap-2 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">
+                    <div className="flex justify-end gap-2">
                       <button type="button" title="View Schedule" className="rounded p-1.5 text-teal-600 hover:bg-teal-50 hover:text-teal-800" onClick={() => void openSchedule(room.id)}>
                         <i className="fas fa-calendar-alt" />
                       </button>
@@ -309,7 +309,7 @@ export function RoomsPage() {
                       .filter((department) => !multiInstitution || !editor.draft.institution_id || !department.institution_id || department.institution_id === editor.draft.institution_id)
                       .map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
                   </select>
-                  <p className="mt-1 text-[10px] text-gray-500">Leave blank if this room is shared across departments.</p>
+                  <p className="mt-1 text-[10px] text-gray-500">Blank means shared</p>
                 </label>
                 <div className="col-span-2">
                   <SharingFields
@@ -340,7 +340,7 @@ export function RoomsPage() {
               <button type="button" className="text-xl text-white hover:text-gray-200" onClick={() => setSchedule(null)}>&times;</button>
             </div>
             <div className="flex-1 overflow-y-auto bg-gray-50">
-              {schedule.schedule.length === 0 ? <p className="p-6 text-sm text-gray-500">No classes are assigned to this room.</p> : (
+              {schedule.schedule.length === 0 ? <p className="p-6 text-sm text-gray-500">No classes assigned</p> : (
                 <table className="min-w-full text-sm">
                   <thead className="bg-white text-left text-xs font-bold tracking-wider text-gray-500 uppercase">
                     <tr>

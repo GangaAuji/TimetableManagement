@@ -146,10 +146,10 @@ export function SyllabusPage() {
     }
   }
 
-  const pace = elapsed != null && total ? `${elapsed} of ${total} teaching weeks elapsed` : 'No teaching calendar, so pace is not compared to the week.'
+  const pace = elapsed != null && total ? `${elapsed} of ${total} weeks` : 'No teaching calendar'
 
   return (
-    <Screen title="Syllabus coverage" subtitle={enabled ? pace : 'Turn on Syllabus coverage under Settings → Capabilities.'} action={enabled && permissions.change ? <AddButton onClick={() => setEditor(empty)} /> : undefined}>
+    <Screen title="Syllabus coverage" subtitle={enabled ? pace : 'Feature is switched off'} action={enabled && permissions.change ? <AddButton onClick={() => setEditor(empty)} /> : undefined}>
       {!enabled ? null : (
         <>
           <Banners error={error} notice={notice} />

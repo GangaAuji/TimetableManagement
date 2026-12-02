@@ -141,6 +141,49 @@ export function adminNavigation(pathname: string): NavGroup[] {
   ]
 }
 
+function groupEntries(group: NavGroup): NavEntry[] {
+  if (group.items) return group.items
+  return [...(group.menus ?? []), ...(group.links ?? [])]
+}
+
+export type NavCrumb = { label: string; href: string }
+
+/** Section path for the current page, taken from the sidebar. */
+export function navigationCrumbs(pathname: string, role: string, capabilities?: Readonly<Record<string, boolean>>): NavCrumb[] {
+  const groups = role === 'Teacher' || role === 'Student'
+    ? portalNavigation(role, pathname, capabilities)
+    : adminNavigation(pathname)
+  let best: NavCrumb[] = []
+  let bestLength = -1
+  for (const group of groups) {
+    for (const entry of groupEntries(group)) {
+      if ('children' in entry) {
+        for (const child of entry.children) {
+          if (!child.active || child.href.length <= bestLength) continue
+          const trail: NavCrumb[] = []
+          if (group.title) trail.push({ label: group.title, href: child.href })
+          trail.push({ label: entry.label, href: child.href })
+          trail.push({ label: child.label, href: child.href })
+          best = trail
+          bestLength = child.href.length
+        }
+        continue
+      }
+      if (!entry.active || entry.href.length <= bestLength) continue
+      const trail: NavCrumb[] = []
+      if (group.title) trail.push({ label: group.title, href: entry.href })
+      trail.push({ label: entry.label, href: entry.href })
+      best = trail
+      bestLength = entry.href.length
+    }
+  }
+  if (best.length > 1) return best.slice(0, -1)
+  if (best.length > 0) return best
+  if (pathname === '/profile' || pathname === '/account') return [{ label: 'Account', href: pathname }]
+  const home = role === 'Teacher' || role === 'Student' ? '/' : '/admin'
+  return [{ label: 'Home', href: home }]
+}
+
 export function portalNavigation(role: string, pathname: string, capabilities?: Readonly<Record<string, boolean>>): NavGroup[] {
   const active = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
   const home = { label: 'Dashboard', icon: 'fa-home', href: '/', active: active('/'), primary: true }
