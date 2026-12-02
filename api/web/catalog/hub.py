@@ -8,13 +8,13 @@ from api.web.responses import json_error, json_ok
 from api.web.security import safe_count
 
 _TABLES = (
-    ('years', 'academic_years'),
-    ('semesters', 'semesters'),
-    ('courses', 'courses'),
-    ('subjects', 'subjects'),
-    ('batches', 'course_batches'),
-    ('allocations', 'faculty_allocations'),
-    ('departments', 'departments'),
+    ('years', 'academic_years', 'academicyears_view'),
+    ('semesters', 'semesters', 'semesters_view'),
+    ('courses', 'courses', 'courses_view_course'),
+    ('subjects', 'subjects', 'subjects_view_subject'),
+    ('batches', 'course_batches', 'batches_view'),
+    ('allocations', 'faculty_allocations', 'allocations_view'),
+    ('departments', 'departments', 'departments_view'),
 )
 
 
@@ -32,9 +32,13 @@ def register_hub_routes(blueprint):
             connection = get_db_connection()
             cursor = connection.cursor()
             counts = {}
-            for key, table in _TABLES:
+            for key, table, permission in _TABLES:
+                if not allowed(permission):
+                    continue
                 cursor.execute(f'SELECT COUNT(*) FROM {table}')
                 counts[key] = safe_count(cursor.fetchone()[0])
+            if not counts:
+                return json_error('You do not have permission to do that.', 403, 'forbidden')
             return json_ok({
                 'counts': counts,
                 'permissions': {

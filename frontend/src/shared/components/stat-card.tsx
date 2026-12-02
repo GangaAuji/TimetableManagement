@@ -60,3 +60,12 @@ export function StatCard({
   if (to) return <Link to={to} className="stat-card" style={style}>{body}</Link>
   return <div className="stat-card" style={style}>{body}</div>
 }
+
+export function SummaryRow({ items }: { items: { label: string; value: number | string; icon?: string; tone?: string }[] }) {
+  const wide = items.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+  return (
+    <div className={`grid shrink-0 grid-cols-2 gap-2 ${wide}`}>
+      {items.map((item) => <StatCard key={item.label} label={item.label} value={item.value} icon={item.icon} tone={item.tone} />)}
+    </div>
+  )
+}

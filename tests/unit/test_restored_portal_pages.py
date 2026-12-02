@@ -27,6 +27,7 @@ def test_new_device_key_is_returned_once_and_cleared_from_the_session(monkeypatc
         return 'shown-once'
 
     monkeypatch.setattr(device_api, 'create_mobile_device', fake_create)
+    monkeypatch.setattr(device_api, 'permission_denied', lambda *args, **kwargs: None)
     app = Flask('devices')
     app.secret_key = 'test'
     with app.test_request_context('/api/devices', method='POST', json={

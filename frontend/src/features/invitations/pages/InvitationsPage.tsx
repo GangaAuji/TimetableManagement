@@ -4,6 +4,7 @@ import { apiRequest } from '../../../shared/api/client'
 import { messageFrom, postJson } from '../../../shared/components/data-list'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { DataTableHead, TablePager, TableToolbar, type TableColumnSpec } from '../../../shared/components/table-page'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import { Dialog, fieldClass } from '../../academics/ui'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
 
@@ -211,12 +212,20 @@ export function InvitationsPage() {
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
         <div>
           <h2 className="text-sm font-bold text-gray-800">Invitations</h2>
-          <p className="text-[10px] font-medium tracking-wide text-gray-500 uppercase">{stats.pending} pending · {stats.used} used · {stats.expired} expired · {stats.total} total</p>
+          <p className="text-xs text-gray-500">Staff sign-up links</p>
         </div>
         {canInvite && <button type="button" onClick={() => { setOpen(true); setError('') }} className={primaryButton}>Create invitation</button>}
       </header>
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
+      <div className="shrink-0 px-5 pt-3">
+        <SummaryRow items={[
+          { label: 'Total', value: stats.total, tone: statTones.sky, icon: 'fa-envelope' },
+          { label: 'Pending', value: stats.pending, tone: statTones.amber, icon: 'fa-clock' },
+          { label: 'Used', value: stats.used, tone: statTones.green, icon: 'fa-check' },
+          { label: 'Expired', value: stats.expired, tone: statTones.slate, icon: 'fa-ban' },
+        ]} />
+      </div>
       <TableToolbar search={search} onSearch={setSearch} filtersOpen={filtersOpen} onToggleFilters={() => setFiltersOpen((open) => !open)} matched={total} source={stats.total} activeCount={(search.trim() ? 1 : 0) + Object.values(filters).filter((value) => value.trim()).length} onClear={() => { setSearch(''); setFilters({ name: '', email: '', role: '', place: '', status: '', expires_at: '' }) }} />
       <div className="min-h-0 flex-1 overflow-auto">
         <table className="w-full text-left text-xs">

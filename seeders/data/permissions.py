@@ -56,6 +56,8 @@ PERMISSIONS = (
     _p('departments_change', 'Can edit existing departments', 'departments'),
     _p('departments_delete', 'Can delete departments', 'departments'),
     _p('departments_view', 'Can view departments list', 'departments'),
+    _p('devices_change', 'Register devices and rotate or disable their keys', 'devices', since=6),
+    _p('devices_view', 'View registered attendance devices', 'devices', since=6),
     _p('exams_change', 'Create and solve exam timetables', 'exams', since=4),
     _p('exams_view', 'View exam timetables, seating plans and hall tickets', 'exams', since=4),
     _p('faculty_add_absence', 'Can add absence records', 'faculty', enforced=False),

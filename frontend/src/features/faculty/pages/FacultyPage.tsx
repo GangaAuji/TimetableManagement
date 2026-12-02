@@ -4,6 +4,7 @@ import { ApiError } from '../../../shared/api/client'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { SharingFields } from '../../../shared/components/SharingFields'
 import { DataTableHead, TablePager, TableToolbar, type TableColumnSpec } from '../../../shared/components/table-page'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import { sharingLabels, type InstitutionOption } from '../../../shared/institutions'
 import {
   createFaculty,
@@ -192,7 +193,6 @@ export function FacultyPage() {
   const columns = multiInstitution
     ? [...facultyColumns, { key: 'institution', label: 'Institution', sortable: false, filterable: false, className: 'hidden lg:table-cell' } satisfies TableColumnSpec]
     : facultyColumns
-  const filtered = Boolean(appliedSearch || department || fields.name || fields.email || fields.designation || fields.username)
 
   function toggleSort(sort: string) {
     setFields((current) => ({ ...current, sort, order: current.sort === sort && current.order === 'ASC' ? 'DESC' : 'ASC' }))
@@ -200,7 +200,11 @@ export function FacultyPage() {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 max-w-full flex-col">
+    <div className="flex min-h-0 flex-1 max-w-full flex-col gap-2">
+      <SummaryRow items={[
+        { label: 'Active', value: list?.totalActive ?? 0, tone: statTones.green, icon: 'fa-chalkboard-teacher' },
+        { label: 'Inactive', value: list?.totalInactive ?? 0, tone: statTones.slate, icon: 'fa-ban' },
+      ]} />
       <div className="relative z-30 flex shrink-0 flex-col justify-between gap-4 rounded-t-2xl border border-gray-200/80 bg-white p-3.5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] md:flex-row md:items-center">
         <div className="flex items-center gap-4">
           <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-2.5 text-emerald-600 shadow-sm">
@@ -208,9 +212,7 @@ export function FacultyPage() {
           </div>
           <div>
             <h2 className="text-sm leading-tight font-bold tracking-tight text-gray-800">Faculty Directory</h2>
-            <p className="mt-0.5 text-[10px] font-medium tracking-wide text-gray-500 uppercase">
-              {list?.totalActive ?? 0} Active • {list?.totalInactive ?? 0} Inactive{filtered ? ` • ${list?.total ?? 0} Filtered` : ''}
-            </p>
+            <p className="text-xs text-gray-500">Teaching staff</p>
           </div>
           {permissions.delete && selected.length > 0 && (
             <button type="button" disabled={saving} onClick={() => void deactivate()} className="ml-2 border-l border-gray-200 pl-4 text-xs font-bold text-red-600">

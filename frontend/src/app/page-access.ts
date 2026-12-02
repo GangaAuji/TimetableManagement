@@ -17,6 +17,7 @@ export const pagePermission = {
   students: 'students_view_student',
   faculty: 'faculty_view_faculty',
   departments: 'departments_view',
+  devices: 'devices_view',
   years: 'academicyears_view',
   semesters: 'semesters_view',
   subjects: 'subjects_view_subject',
@@ -53,9 +54,23 @@ export const pagePermission = {
   workload: ['workload_norms_view', 'timetable_generate'],
   versions: ['timetable_versions_view', 'timetable_change', 'timetable_generate'],
   audit: ['reports_view_audit', 'users_view_activity_log'],
+  /** Counts on the staff home. Any one of these may open the page; each card still checks its own permission. */
+  dashboard: [
+    'faculty_view_faculty',
+    'courses_view_course',
+    'departments_view',
+    'rooms_view_room',
+    'students_view_student',
+    'batches_view',
+    'attendance_view',
+    'shifts_view',
+    'faculty_view_proxy',
+    'users_change_user',
+    'timetable_change',
+    'holidays_view',
+  ],
 } as const
 
-export const deviceRoles = ['Admin', 'Super Admin'] as const
 const staffHomeRoles = new Set(['Admin', 'Super Admin', 'HOD'])
 
 const staffRules: { pattern: RegExp; permission?: PagePermission; roles?: readonly string[]; open?: boolean }[] = [
@@ -102,9 +117,9 @@ const staffRules: { pattern: RegExp; permission?: PagePermission; roles?: readon
   { pattern: /^\/settings\/security$/, permission: pagePermission.security },
   { pattern: /^\/settings$/, permission: pagePermission.settings },
   { pattern: /^\/audit(\/|$)/, permission: pagePermission.audit },
-  { pattern: /^\/devices$/, roles: deviceRoles },
+  { pattern: /^\/devices$/, permission: pagePermission.devices },
   { pattern: /^\/account$/, open: true },
-  { pattern: /^\/$/, open: true },
+  { pattern: /^\/$/, permission: pagePermission.dashboard },
 ]
 
 const teacherPaths = /^\/(my-timetable|my-classes|my-assignments|my-shifts|my-availability|my-proxy|my-internals|my-duties|my-attendance(?:\/(?:mark|history)\/\d+)?|account|profile)$/

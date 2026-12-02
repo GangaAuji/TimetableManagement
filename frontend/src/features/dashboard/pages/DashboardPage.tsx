@@ -34,6 +34,22 @@ export function DashboardRoute() {
   const setPageHeader = useSetPageHeader()
   const session = useOutletContext<Extract<SessionInfo, { authenticated: true }>>()
   const canGenerate = hasPermission(session, 'timetable_generate')
+  const visible = {
+    faculty: hasPermission(session, 'faculty_view_faculty'),
+    courses: hasPermission(session, 'courses_view_course'),
+    departments: hasPermission(session, 'departments_view'),
+    rooms: hasPermission(session, 'rooms_view_room'),
+    students: hasPermission(session, 'students_view_student'),
+    batches: hasPermission(session, 'batches_view'),
+    timetable: hasPermission(session, 'timetable_change'),
+    attendance: hasPermission(session, 'attendance_view'),
+    shifts: hasPermission(session, 'shifts_view'),
+    proxy: hasPermission(session, 'faculty_view_proxy'),
+    invitations: hasPermission(session, 'users_change_user'),
+    holidays: hasPermission(session, 'holidays_view'),
+    reports: hasPermission(session, 'reports_view'),
+    allocations: hasPermission(session, 'allocations_view'),
+  }
   const [summary, setSummary] = useState<DashboardSummary | null>(null)
   const [error, setError] = useState('')
 
@@ -49,10 +65,10 @@ export function DashboardRoute() {
 
   if (error) return (<><FailureNotice message={error} /><p className="text-sm text-gray-500">Dashboard did not load</p></>)
   if (!summary) return <p className="text-sm text-gray-500">Loading dashboard…</p>
-  return <DashboardPage summary={summary} />
+  return <DashboardPage summary={summary} visible={visible} />
 }
 
-function DashboardPage({ summary }: { summary: DashboardSummary }) {
+function DashboardPage({ summary, visible }: { summary: DashboardSummary; visible: Record<string, boolean> }) {
   const [sessionType, setSessionType] = useState('')
   const maxLoad = Math.max(1, ...weekDays.map((day) => summary.weekly_load[day] || 0))
 
@@ -74,29 +90,29 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
 
   return (
     <div className={pageStack}>
-      <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Directory</h3>
+      {(visible.faculty || visible.courses || visible.rooms || visible.students) && <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Directory</h3>}
       <div className={`${pageGrid} sm:grid-cols-2 lg:grid-cols-4`}>
-        <StatCard to="/admin/faculty" label="Faculty" value={summary.total_faculty} note="Active members" icon="fa-chalkboard-teacher" tone="var(--color-accent)" />
-        <StatCard to="/admin/courses" label="Courses" value={summary.total_courses} note={`${summary.total_departments} departments`} icon="fa-book-open" tone="#0284c7" />
-        <StatCard to="/admin/rooms" label="Rooms" value={summary.total_rooms} note={`${summary.classroom_count} classrooms · ${summary.laboratory_count} labs`} icon="fa-door-open" tone="#d97706" />
-        <StatCard to="/admin/students" label="Students" value={summary.total_students} note={`${summary.total_batches} batches`} icon="fa-user-graduate" tone="var(--color-brand-accent)" />
+        {visible.faculty && <StatCard to="/admin/faculty" label="Faculty" value={summary.total_faculty} note="Active members" icon="fa-chalkboard-teacher" tone="var(--color-accent)" />}
+        {visible.courses && <StatCard to="/admin/courses" label="Courses" value={summary.total_courses} note={visible.departments ? `${summary.total_departments} departments` : 'Active courses'} icon="fa-book-open" tone="#0284c7" />}
+        {visible.rooms && <StatCard to="/admin/rooms" label="Rooms" value={summary.total_rooms} note={`${summary.classroom_count} classrooms · ${summary.laboratory_count} labs`} icon="fa-door-open" tone="#d97706" />}
+        {visible.students && <StatCard to="/admin/students" label="Students" value={summary.total_students} note={visible.batches ? `${summary.total_batches} batches` : 'Active students'} icon="fa-user-graduate" tone="var(--color-brand-accent)" />}
       </div>
 
-      <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Last 30 days</h3>
+      {(visible.attendance || visible.shifts || visible.proxy || visible.invitations) && <h3 className="text-xs font-bold tracking-wide text-gray-500 uppercase">Last 30 days</h3>}
       <div className={`${pageGrid} sm:grid-cols-2 lg:grid-cols-4`}>
-        <StatCard to="/admin/attendance" label="Attendance" value={percentText(attendance.percentage)} note={`${attendance.students} students · ${attendance.lectures} lectures`} icon="fa-chart-pie" tone="var(--color-accent)" />
-        <StatCard to="/admin/attendance" label="Present" value={attendance.present} note={`${attendance.countable} countable`} icon="fa-user-check" tone="#059669" />
-        <StatCard to="/admin/attendance" label="Absent" value={attendance.absent} note={`${attendance.late} late · ${attendance.excused} excused`} icon="fa-user-times" tone="#e11d48" />
-        <StatCard to="/admin/attendance" label={`Below ${attendance.threshold}%`} value={attendance.defaulters} note="Overall, held lectures" icon="fa-exclamation-triangle" tone="#ea580c" />
-        <StatCard to="/admin/attendance" label="Not marked" value={attendance.unmarked_lectures} note="Lectures still open" icon="fa-clipboard-list" tone="#64748b" />
-        <StatCard to="/admin/shifts/requests" label="Shift requests" value={summary.pending_shifts} note="Waiting for review" icon="fa-exchange-alt" tone="#7c3aed" />
-        <StatCard to="/admin/proxy" label="Proxy" value={summary.unassigned_proxy} note={`${summary.pending_proxy} pending approval`} icon="fa-user-clock" tone="#0f766e" />
-        <StatCard to="/admin/invitations" label="Invitations" value={summary.pending_invitations} note="Still open" icon="fa-envelope" tone="#2563eb" />
+        {visible.attendance && <StatCard to="/admin/attendance" label="Attendance" value={percentText(attendance.percentage)} note={`${attendance.students} students · ${attendance.lectures} lectures`} icon="fa-chart-pie" tone="var(--color-accent)" />}
+        {visible.attendance && <StatCard to="/admin/attendance" label="Present" value={attendance.present} note={`${attendance.countable} countable`} icon="fa-user-check" tone="#059669" />}
+        {visible.attendance && <StatCard to="/admin/attendance" label="Absent" value={attendance.absent} note={`${attendance.late} late · ${attendance.excused} excused`} icon="fa-user-times" tone="#e11d48" />}
+        {visible.attendance && <StatCard to="/admin/attendance" label={`Below ${attendance.threshold}%`} value={attendance.defaulters} note="Overall, held lectures" icon="fa-exclamation-triangle" tone="#ea580c" />}
+        {visible.attendance && <StatCard to="/admin/attendance" label="Not marked" value={attendance.unmarked_lectures} note="Lectures still open" icon="fa-clipboard-list" tone="#64748b" />}
+        {visible.shifts && <StatCard to="/admin/shifts/requests" label="Shift requests" value={summary.pending_shifts} note="Waiting for review" icon="fa-exchange-alt" tone="#7c3aed" />}
+        {visible.proxy && <StatCard to="/admin/proxy" label="Proxy" value={summary.unassigned_proxy} note={`${summary.pending_proxy} pending approval`} icon="fa-user-clock" tone="#0f766e" />}
+        {visible.invitations && <StatCard to="/admin/invitations" label="Invitations" value={summary.pending_invitations} note="Still open" icon="fa-envelope" tone="#2563eb" />}
       </div>
 
       <div className={`${pageGrid} items-start lg:grid-cols-3`}>
         <div className={`${pageStack} lg:col-span-2`}>
-          <Panel title="Weekly class load" note="Scheduled classes by day">
+          {visible.timetable && <Panel title="Weekly class load" note="Scheduled classes by day">
             <div className="flex items-end gap-2">
               {weekDays.map((day) => {
                 const count = summary.weekly_load[day] || 0
@@ -111,8 +127,8 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
                 )
               })}
             </div>
-          </Panel>
-          <Panel title="Attendance mix" note="Marks in the last 30 days">
+          </Panel>}
+          {visible.attendance && <Panel title="Attendance mix" note="Marks in the last 30 days">
             <div className="flex h-3 overflow-hidden rounded-full bg-gray-100">
               {mix.filter((item) => item.value > 0).map((item) => (
                 <div key={item.label} className={item.bar} style={{ width: `${(item.value / mixTotal) * 100}%` }} title={`${item.label} ${item.value}`} />
@@ -138,44 +154,44 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
                 ))}
               </div>
             ) : <p className="mt-3 text-xs text-gray-500">No countable lectures</p>}
-          </Panel>
+          </Panel>}
         </div>
         <div className={pageStack}>
-          <Panel title="Session mix">
+          {visible.timetable && <Panel title="Session mix">
             <SessionDonut types={summary.session_types} />
-          </Panel>
+          </Panel>}
           <div className="rounded-2xl border border-gray-200 bg-white p-4">
             <h4 className="text-sm font-bold text-gray-800">Quick shortcuts</h4>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Shortcut to="/admin/attendance" icon="fa-user-check" label="Attendance" />
-              <Shortcut to="/admin/reports" icon="fa-chart-bar" label="Reports" />
-              <Shortcut to="/admin/timetable" icon="fa-calendar-alt" label="Timetable" />
-              <Shortcut to="/admin/shifts" icon="fa-clock" label="Shifts" />
-              <Shortcut to="/admin/proxy" icon="fa-user-clock" label="Proxy log" />
-              <Shortcut to="/admin/allocations" icon="fa-tasks" label="Allocations" />
+              {visible.attendance && <Shortcut to="/admin/attendance" icon="fa-user-check" label="Attendance" />}
+              {visible.reports && <Shortcut to="/admin/reports" icon="fa-chart-bar" label="Reports" />}
+              {visible.timetable && <Shortcut to="/admin/timetable" icon="fa-calendar-alt" label="Timetable" />}
+              {visible.shifts && <Shortcut to="/admin/shifts" icon="fa-clock" label="Shifts" />}
+              {visible.proxy && <Shortcut to="/admin/proxy" icon="fa-user-clock" label="Proxy log" />}
+              {visible.allocations && <Shortcut to="/admin/allocations" icon="fa-tasks" label="Allocations" />}
             </div>
           </div>
         </div>
       </div>
 
       <div className={`${pageGrid} lg:grid-cols-3`}>
-        <Panel title="Students by department">
+        {visible.students && <Panel title="Students by department">
           {summary.departments.length === 0 ? <p className="text-sm text-gray-500">No departments yet.</p> : summary.departments.map((item) => (
             <div key={item.name} className="mb-2">
               <div className="mb-1 flex justify-between text-xs text-gray-600"><span className="truncate">{item.name}</span><span className="font-semibold text-gray-800">{item.students}</span></div>
               <div className="h-2 rounded-full bg-gray-100"><div className="h-2 rounded-full bg-indigo-600" style={{ width: `${(item.students / departmentMax) * 100}%` }} /></div>
             </div>
           ))}
-        </Panel>
-        <Panel title="Busiest faculty" note="Weekly classes">
+        </Panel>}
+        {visible.faculty && <Panel title="Busiest faculty" note="Weekly classes">
           {summary.workload.length === 0 ? <p className="text-sm text-gray-500">No teaching load yet.</p> : summary.workload.map((item) => (
             <div key={item.name} className="mb-2">
               <div className="mb-1 flex justify-between text-xs text-gray-600"><span className="truncate">{item.name}</span><span>{item.classes} · {item.hours}h</span></div>
               <div className="h-2 rounded-full bg-gray-100"><div className="h-2 rounded-full bg-gray-700" style={{ width: `${(item.classes / workloadMax) * 100}%` }} /></div>
             </div>
           ))}
-        </Panel>
-        <Panel title="Upcoming holidays">
+        </Panel>}
+        {visible.holidays && <Panel title="Upcoming holidays">
           {summary.holidays.length === 0 ? <p className="text-sm text-gray-500">No holidays ahead.</p> : (
             <ul className="flex flex-col gap-2">
               {summary.holidays.map((item) => (
@@ -186,10 +202,10 @@ function DashboardPage({ summary }: { summary: DashboardSummary }) {
               ))}
             </ul>
           )}
-        </Panel>
+        </Panel>}
       </div>
 
-      <ScheduleTable rows={rows} total={summary.today_classes.length} day={summary.today_day} sessionType={sessionType} onType={setSessionType} />
+      {visible.timetable && <ScheduleTable rows={rows} total={summary.today_classes.length} day={summary.today_day} sessionType={sessionType} onType={setSessionType} />}
     </div>
   )
 }

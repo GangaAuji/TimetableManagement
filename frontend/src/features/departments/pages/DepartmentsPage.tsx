@@ -3,6 +3,7 @@ import { useSetPageHeader } from '../../../app/page-header'
 import { ApiError } from '../../../shared/api/client'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { DataTableHead, TablePager, TableToolbar, useDataTable, type TableColumnSpec } from '../../../shared/components/table-page'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import { getCsrfToken } from '../../../shared/api/endpoints'
 import { institutionLabel, type InstitutionOption } from '../../../shared/institutions'
 import {
@@ -180,6 +181,11 @@ export function DepartmentsPage() {
 
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
+      <SummaryRow items={[
+        { label: 'Total', value: departments.length, tone: statTones.sky, icon: 'fa-university' },
+        { label: 'Active', value: departments.filter((department) => department.is_active).length, tone: statTones.green, icon: 'fa-check' },
+        { label: 'Inactive', value: departments.filter((department) => !department.is_active).length, tone: statTones.slate, icon: 'fa-ban' },
+      ]} />
 
       <section className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
         <TableToolbar search={table.search} onSearch={table.setSearch} filtersOpen={table.filtersOpen} onToggleFilters={() => table.setFiltersOpen((open) => !open)} matched={table.matched} source={table.source} activeCount={table.activeCount} onClear={table.clear} />

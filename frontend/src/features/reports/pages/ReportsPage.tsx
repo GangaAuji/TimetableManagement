@@ -6,6 +6,7 @@ import { DataTableHead, TablePager, TableToolbar, useDataTable, type TableColumn
 import { currentMonth, todayInput } from '../../../shared/dates'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 
 type Choice = { id: number; name: string }
 type ReportType = { id: string; label: string }
@@ -350,10 +351,16 @@ export function ReportsPage() {
         )}
       </form>
 
+      <SummaryRow items={[
+        { label: 'Jobs', value: rows.length, tone: statTones.sky, icon: 'fa-file-alt' },
+        { label: 'Queued', value: rows.filter((row) => row.status === 'queued').length, tone: statTones.amber, icon: 'fa-clock' },
+        { label: 'Completed', value: rows.filter((row) => row.status === 'completed').length, tone: statTones.green, icon: 'fa-check' },
+        { label: 'Failed', value: rows.filter((row) => row.status === 'failed').length, tone: statTones.rose, icon: 'fa-times' },
+      ]} />
       <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
         <header className="shrink-0 border-b border-gray-100 px-5 py-3">
           <h3 className="text-sm font-bold text-gray-800">Report jobs</h3>
-          <p className="text-[10px] font-medium tracking-wide text-gray-500 uppercase">{rows.length} jobs</p>
+          <p className="text-xs text-gray-500">Runs in the background</p>
         </header>
         <TableToolbar search={table.search} onSearch={table.setSearch} filtersOpen={table.filtersOpen} onToggleFilters={() => table.setFiltersOpen((open) => !open)} matched={table.matched} source={table.source} activeCount={table.activeCount} onClear={table.clear} />
         <div className="min-h-0 flex-1 overflow-auto">

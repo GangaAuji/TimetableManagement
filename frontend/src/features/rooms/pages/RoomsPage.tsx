@@ -4,6 +4,7 @@ import { FailureNotice, SuccessNotice } from '../../../shared/components/success
 import { useSetPageHeader } from '../../../app/page-header'
 import { SharingFields } from '../../../shared/components/SharingFields'
 import { DataTableHead, TablePager, TableToolbar, useDataTable, type TableColumnSpec } from '../../../shared/components/table-page'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import { sharingLabels, type InstitutionOption } from '../../../shared/institutions'
 import {
   createRoom,
@@ -195,6 +196,11 @@ export function RoomsPage() {
 
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
+      <SummaryRow items={[
+        { label: 'Total', value: rooms.length, tone: statTones.sky, icon: 'fa-door-open' },
+        { label: 'Classrooms', value: rooms.filter((room) => room.room_type === 'Classroom').length, tone: statTones.accent, icon: 'fa-chalkboard' },
+        { label: 'Labs', value: rooms.filter((room) => room.room_type === 'Laboratory').length, tone: statTones.teal, icon: 'fa-flask' },
+      ]} />
 
       <section className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
         <TableToolbar search={table.search} onSearch={table.setSearch} filtersOpen={table.filtersOpen} onToggleFilters={() => table.setFiltersOpen((open) => !open)} matched={table.matched} source={table.source} activeCount={table.activeCount} onClear={table.clear} />

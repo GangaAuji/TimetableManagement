@@ -5,6 +5,7 @@ import { Dialog } from '../../../shared/components/dialog'
 import { messageFrom, postJson } from '../../../shared/components/data-list'
 import { FailureNotice, SuccessNotice, WarningNotice } from '../../../shared/components/success-notice'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 
 type Device = {
   id: number
@@ -49,6 +50,7 @@ export function DevicesPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [canChange, setCanChange] = useState(false)
 
   function load() {
     return apiRequest<Record<string, unknown>>('/api/devices').then((data) => {
@@ -59,6 +61,9 @@ export function DevicesPage() {
         const row = item as Record<string, unknown>
         return { id: safeCount(row.id), username: safeText(row.username, 50) }
       }).filter((item) => item.id > 0 && item.username))
+      const permissions = data.permissions
+      const flags = permissions && typeof permissions === 'object' ? permissions as Record<string, unknown> : {}
+      setCanChange(flags.change === true)
     })
   }
 
@@ -121,11 +126,16 @@ export function DevicesPage() {
     <section className="flex flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-gray-500">Register a device key</p>
-        <button type="button" className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => setOpen(true)}>Register device</button>
+        {canChange && <button type="button" className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => setOpen(true)}>Register device</button>}
       </div>
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
       <WarningNotice message={secret ? `${notice ? `${notice} ` : ''}New key — copy it now. It will not be shown again.` : ''} detail={secret} hold onDone={() => setSecret('')} />
+      <SummaryRow items={[
+        { label: 'Devices', value: devices.length, tone: statTones.sky, icon: 'fa-tablet-alt' },
+        { label: 'Active', value: devices.filter((device) => device.active).length, tone: statTones.green, icon: 'fa-check' },
+        { label: 'Inactive', value: devices.filter((device) => !device.active).length, tone: statTones.slate, icon: 'fa-ban' },
+      ]} />
       <div className="min-h-[320px] overflow-hidden rounded-2xl border border-gray-200 bg-white">
         <div className="overflow-auto">
           <table className="w-full min-w-[860px] text-left text-sm">
@@ -155,10 +165,12 @@ export function DevicesPage() {
                     <span className={`rounded-full px-2 py-1 text-xs font-semibold ${device.active ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>{device.active ? 'Active' : 'Inactive'}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex gap-3">
-                      <button type="button" className="text-sm font-semibold text-indigo-600" disabled={busy} onClick={() => setRotating(device)}>Rotate key</button>
-                      <button type="button" className="text-sm font-semibold text-gray-700" disabled={busy} onClick={() => toggle(device.id)}>{device.active ? 'Deactivate' : 'Activate'}</button>
-                    </div>
+                    {canChange && (
+                      <div className="flex gap-3">
+                        <button type="button" className="text-sm font-semibold text-indigo-600" disabled={busy} onClick={() => setRotating(device)}>Rotate key</button>
+                        <button type="button" className="text-sm font-semibold text-gray-700" disabled={busy} onClick={() => toggle(device.id)}>{device.active ? 'Deactivate' : 'Activate'}</button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

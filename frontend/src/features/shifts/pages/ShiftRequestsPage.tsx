@@ -5,6 +5,7 @@ import { apiRequest } from '../../../shared/api/client'
 import { messageFrom, postJson } from '../../../shared/components/data-list'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { pageFill } from '../../../shared/layout/page-frame'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import { safeCount, safeText } from '../../../shared/security/sanitize'
 
 type RequestRow = {
@@ -118,10 +119,6 @@ export function ShiftRequestsPage() {
           <p className="text-xs text-gray-500">Review shift changes</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-2">
-            <div className="text-xs font-semibold text-yellow-600">Pending</div>
-            <div className="text-2xl font-bold text-yellow-800">{pendingCount}</div>
-          </div>
           <Link to="/admin/shifts/availability" className="rounded bg-blue-600 px-4 py-2 text-xs text-white shadow hover:bg-blue-700">
             <i className="fas fa-calendar-alt mr-2" />
             View Schedules
@@ -131,6 +128,11 @@ export function ShiftRequestsPage() {
 
       <FailureNotice message={error} />
       <SuccessNotice message={notice} />
+      <SummaryRow items={[
+        { label: 'Pending', value: pendingCount, tone: statTones.amber, icon: 'fa-clock' },
+        { label: 'Approved', value: rows.filter((row) => row.status === 'approved').length, tone: statTones.green, icon: 'fa-check' },
+        { label: 'Rejected', value: rows.filter((row) => row.status === 'rejected').length, tone: statTones.rose, icon: 'fa-times' },
+      ]} />
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
         <div className="flex-1 overflow-auto">

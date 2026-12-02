@@ -3,6 +3,7 @@ import { useSetPageHeader } from '../../../app/page-header'
 import { ApiError } from '../../../shared/api/client'
 import { FailureNotice, SuccessNotice } from '../../../shared/components/success-notice'
 import { DataTableHead, TablePager, TableToolbar, type TableColumnSpec } from '../../../shared/components/table-page'
+import { statTones, SummaryRow } from '../../../shared/components/stat-card'
 import {
   createStudent,
   deactivateStudents,
@@ -181,10 +182,13 @@ export function StudentsPage() {
 
   const students = list?.students ?? []
   const courses = list?.courses ?? []
-  const filtered = Boolean(query.search || query.course || query.name || query.roll || query.courseName || query.className || query.email)
 
   return (
-    <div className="flex min-h-0 flex-1 max-w-full flex-col">
+    <div className="flex min-h-0 flex-1 max-w-full flex-col gap-2">
+      <SummaryRow items={[
+        { label: 'Active', value: list?.totalActive ?? 0, tone: statTones.green, icon: 'fa-user-graduate' },
+        { label: 'Listed', value: list?.total ?? 0, tone: statTones.sky, icon: 'fa-list' },
+      ]} />
       <div className="relative z-30 flex shrink-0 flex-col justify-between gap-4 rounded-t-2xl border border-gray-200/80 bg-white p-3.5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] md:flex-row md:items-center">
         <div className="flex items-center gap-4">
           <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-2.5 text-indigo-600 shadow-sm">
@@ -192,12 +196,7 @@ export function StudentsPage() {
           </div>
           <div>
             <h2 className="text-sm leading-tight font-bold tracking-tight text-gray-800">Student Directory</h2>
-            <div className="mt-0.5 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <p className="text-[10px] font-medium tracking-wide text-gray-500 uppercase">
-                {list?.totalActive ?? 0} Total Students{filtered ? ` • ${list?.total ?? 0} Filtered` : ''}
-              </p>
-            </div>
+            <p className="text-xs text-gray-500">Enrolled students</p>
           </div>
           {permissions.delete && selected.length > 0 && (
             <button type="button" disabled={saving} onClick={() => void deactivate()} className="ml-2 border-l border-gray-200 pl-4 text-xs font-bold text-red-600">

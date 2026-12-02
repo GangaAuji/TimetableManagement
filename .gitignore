@@ -133,3 +133,4 @@ license.json
 .github/workflows/ci.yml
 
 graphify-out/
+.cursor/perm_probe.py

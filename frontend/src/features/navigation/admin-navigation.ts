@@ -1,4 +1,4 @@
-import { deviceRoles, pagePermission, type PagePermission } from '../../app/page-access'
+import { pagePermission, type PagePermission } from '../../app/page-access'
 
 export type NavLink = {
   label: string
@@ -37,7 +37,7 @@ export function adminNavigation(pathname: string): NavGroup[] {
   return [
     {
       title: '',
-      links: [{ label: 'Dashboard', icon: 'fa-tachometer-alt', href: '/admin', active: exact('/'), primary: true }],
+      links: [{ label: 'Dashboard', icon: 'fa-tachometer-alt', href: '/admin', active: exact('/'), primary: true, permission: pagePermission.dashboard }],
     },
     {
       title: 'Teaching',
@@ -122,7 +122,7 @@ export function adminNavigation(pathname: string): NavGroup[] {
         { label: 'Invitations', icon: 'fa-envelope-open-text', href: '/admin/invitations', active: within('/invitations'), permission: pagePermission.invitations },
         { label: 'Roles', icon: 'fa-user-shield', href: '/admin/roles', active: within('/roles'), permission: pagePermission.roles },
         { label: 'Permissions', icon: 'fa-key', href: '/admin/permissions', active: exact('/permissions'), permission: pagePermission.permissions },
-        { label: 'Mobile devices', icon: 'fa-mobile-alt', href: '/admin/devices', active: within('/devices'), roles: deviceRoles },
+        { label: 'Mobile devices', icon: 'fa-mobile-alt', href: '/admin/devices', active: within('/devices'), permission: pagePermission.devices },
         {
           label: 'Settings',
           icon: 'fa-cog',

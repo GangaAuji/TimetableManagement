@@ -71,7 +71,7 @@ _TEACHER = (
 
 ROLE_DEFAULTS = {
     'Super Admin': {permission.name: permission.since for permission in PERMISSIONS},
-    'Admin': _grants(_ADMIN),
+    'Admin': {**_grants(_ADMIN), 'devices_view': 6, 'devices_change': 6},
     'HOD': _grants(_HOD),
     'Teacher': _grants(_TEACHER),
     'Student': _grants(('timetable_view',)),

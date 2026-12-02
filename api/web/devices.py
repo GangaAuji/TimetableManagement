@@ -4,7 +4,7 @@ import re
 
 from flask import current_app, get_flashed_messages, session
 
-from api.web.access import InputError, body, optional_id, optional_text, reject_input, required_text, whole_number
+from api.web.access import InputError, allowed, body, optional_id, optional_text, permission_denied, reject_input, required_text, whole_number
 from api.web.responses import json_error, json_ok
 from api.web.security import safe_count, safe_stamp, safe_text
 from services.mobile_devices import create_mobile_device, list_mobile_devices, rotate_mobile_device, toggle_mobile_device
@@ -18,7 +18,6 @@ _MESSAGES = {
     'device_missing': 'That device was not found.',
 }
 _DEVICE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
-_DEVICE_ROLES = frozenset(('Admin', 'Super Admin'))
 
 
 def register_device_routes(blueprint):
@@ -28,12 +27,10 @@ def register_device_routes(blueprint):
     blueprint.add_url_rule('/devices/<int:device_pk>/toggle', 'devices_toggle', _toggle, methods=['POST'])
 
 
-def _staff():
+def _staff(permission_name):
     if 'user_id' not in session:
         return json_error('Authentication required.', 401, 'unauthorized')
-    if session.get('role') not in _DEVICE_ROLES:
-        return json_error('You do not have permission to do that.', 403, 'forbidden')
-    return None
+    return permission_denied(permission_name, 'devices_unavailable', _MESSAGES['devices_unavailable'])
 
 
 def _take_secret():
@@ -70,7 +67,7 @@ def device_row(row):
 
 
 def _list():
-    denied = _staff()
+    denied = _staff('devices_view')
     if denied:
         return denied
     try:
@@ -81,14 +78,18 @@ def _list():
                 'id': safe_count(row.get('id')),
                 'username': safe_text(row.get('username') or '', 50),
             })
-        return json_ok({'devices': [device_row(row) for row in devices or []], 'owners': owners})
+        return json_ok({
+            'devices': [device_row(row) for row in devices or []],
+            'owners': owners,
+            'permissions': {'change': allowed('devices_change')},
+        })
     except Exception:
         current_app.logger.exception('Device list failed')
         return json_error(_MESSAGES['devices_unavailable'], 500, 'devices_unavailable')
 
 
 def _create():
-    denied = _staff()
+    denied = _staff('devices_change')
     if denied:
         return denied
     try:
@@ -108,7 +109,7 @@ def _create():
 
 
 def _rotate(device_pk):
-    denied = _staff()
+    denied = _staff('devices_change')
     if denied:
         return denied
     try:
@@ -129,7 +130,7 @@ def _rotate(device_pk):
 
 
 def _toggle(device_pk):
-    denied = _staff()
+    denied = _staff('devices_change')
     if denied:
         return denied
     try:

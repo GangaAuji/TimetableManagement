@@ -159,7 +159,7 @@ def test_role_defaults_use_canon_names_and_known_roles():
     for grants in ROLE_DEFAULTS.values():
         assert set(grants) <= canon
     counts = {role: len(grants) for role, grants in ROLE_DEFAULTS.items()}
-    assert counts == {'Super Admin': len(PERMISSIONS), 'Admin': 79, 'HOD': 42, 'Teacher': 6, 'Student': 1}
+    assert counts == {'Super Admin': len(PERMISSIONS), 'Admin': 81, 'HOD': 42, 'Teacher': 6, 'Student': 1}
     for role in ('Admin', 'HOD'):
         assert {'attendance_view_faculty'} <= set(ROLE_DEFAULTS[role])
     assert 'attendance_manage_faculty' in ROLE_DEFAULTS['Admin']
